@@ -1,63 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${event.title} + ' | Gamer Events'">Event details</title>
+    <title th:text="${event.title} + ' | Gamer Events'">Detalles del evento</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="site-header">
-    <a class="brand" th:href="@{/}">Gamer Events</a>
-    <nav>
-        <a th:href="@{/events}">Back to events</a>
-        <a th:href="@{/profile}">My profile</a>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Log out</button>
-        </form>
+    <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">G</span>Gamer Events</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-link" th:href="@{/}">Inicio</a>
+        <a class="nav-link is-current" th:href="@{/events}">Eventos</a>
+        <span class="nav-account" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/login}">Iniciar sesión</a><a class="button button-small" th:href="@{/register}">Crear cuenta</a></span>
+        <span class="nav-account" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/profile}">Mi perfil</a><form th:action="@{/logout}" method="post"><button class="button button-small button-quiet" type="submit">Cerrar sesión</button></form></span>
     </nav>
 </header>
 
-<main class="page-content">
+<main class="page-content detail-page">
+    <a class="detail-back" th:href="@{/events}">&#8592; Todos los eventos</a>
     <article>
-        <h1 th:text="${event.title}">Event title</h1>
-        <p th:text="${event.description}">Event description</p>
-        <p sec:authorize="isAuthenticated()">
-            <a th:href="@{/events/{id}/edit(id=${event.id})}">Edit event</a>
-        </p>
+        <header class="detail-banner"><p class="eyebrow">Detalles del evento</p><h1 th:text="${event.title}">Nombre del evento</h1></header>
+        <p class="detail-description" th:text="${event.description}">Event description</p>
+        <p class="detail-actions" sec:authorize="isAuthenticated()"><a class="button button-small" th:href="@{/events/{id}/edit(id=${event.id})}">Editar evento</a></p>
 
-        <dl>
-            <dt>Category</dt>
-            <dd th:text="${event.category}">Category</dd>
-            <dt>Dates</dt>
-            <dd>
-                <span th:text="${#temporals.format(event.startDate, 'MMM dd, yyyy HH:mm')}">Start date</span>
-                -
-                <span th:text="${#temporals.format(event.endDate, 'MMM dd, yyyy HH:mm')}">End date</span>
-            </dd>
-            <dt>Location</dt>
-            <dd th:text="${event.location}">Location</dd>
-            <dt>Address</dt>
-            <dd th:text="${event.address}">Address</dd>
-            <dt>Organizer</dt>
-            <dd th:text="${event.organizer}">Organizer</dd>
-            <dt>Parking</dt>
-            <dd th:text="${event.parkingAvailable ? 'Available' : 'Not available'}">Parking</dd>
-            <dt>Public transport</dt>
-            <dd th:text="${event.publicTransportAvailable ? 'Available' : 'Not available'}">Transport</dd>
-            <dt>Food service</dt>
-            <dd th:text="${event.foodServiceAvailable ? 'Available' : 'Not available'}">Food service</dd>
-            <dt>Accommodation</dt>
-            <dd th:text="${event.accommodationAvailable ? 'Available' : 'Not available'}">Accommodation</dd>
-            <dt>Main speakers</dt>
-            <dd th:text="${event.mainSpeakers ?: 'To be announced'}">Speakers</dd>
+        <dl class="details-grid">
+            <div><dt>Categoría</dt><dd th:text="${event.category}">Categoría</dd></div>
+            <div><dt>Fechas</dt><dd><span th:text="${#temporals.format(event.startDate, 'dd/MM/yyyy HH:mm')}">Fecha de inicio</span> - <span th:text="${#temporals.format(event.endDate, 'dd/MM/yyyy HH:mm')}">Fecha de término</span></dd></div>
+            <div><dt>Ubicación</dt><dd th:text="${event.location}">Ubicación</dd></div>
+            <div><dt>Dirección</dt><dd th:text="${event.address}">Dirección</dd></div>
+            <div><dt>Organiza</dt><dd th:text="${event.organizer}">Organizador</dd></div>
+            <div><dt>Estacionamiento</dt><dd th:text="${event.parkingAvailable ? 'Disponible' : 'No disponible'}">Estacionamiento</dd></div>
+            <div><dt>Transporte público</dt><dd th:text="${event.publicTransportAvailable ? 'Disponible' : 'No disponible'}">Transporte</dd></div>
+            <div><dt>Servicio de comida</dt><dd th:text="${event.foodServiceAvailable ? 'Disponible' : 'No disponible'}">Comida</dd></div>
+            <div><dt>Alojamiento</dt><dd th:text="${event.accommodationAvailable ? 'Disponible' : 'No disponible'}">Alojamiento</dd></div>
+            <div><dt>Invitados principales</dt><dd th:text="${event.mainSpeakers ?: 'Por confirmar'}">Invitados</dd></div>
         </dl>
 
-        <section>
-            <h2>Games</h2>
-            <ul>
-                <li th:each="game : ${event.games}" th:text="${game.name + ' - ' + game.platform}">Game</li>
-            </ul>
+        <section class="detail-section">
+            <h2>Juegos</h2>
+            <ul class="game-list"><li th:each="game : ${event.games}" th:text="${game.name + ' - ' + game.platform}">Juego</li></ul>
         </section>
     </article>
 </main>

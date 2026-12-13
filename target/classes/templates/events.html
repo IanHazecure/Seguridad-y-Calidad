@@ -1,53 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events | Gamer Events</title>
+    <title>Eventos | Gamer Events</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="site-header">
-    <a class="brand" th:href="@{/}">Gamer Events</a>
-    <nav>
-        <a th:href="@{/}">Inicio</a>
-        <a th:href="@{/profile}">My profile</a>
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Log out</button>
-        </form>
+    <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">G</span>Gamer Events</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-link" th:href="@{/}">Inicio</a>
+        <a class="nav-link is-current" th:href="@{/events}">Eventos</a>
+        <span class="nav-account" sec:authorize="isAnonymous()">
+            <a class="nav-link" th:href="@{/login}">Iniciar sesión</a>
+            <a class="button button-small" th:href="@{/register}">Crear cuenta</a>
+        </span>
+        <span class="nav-account" sec:authorize="isAuthenticated()">
+            <a class="nav-link" th:href="@{/profile}">Mi perfil</a>
+            <form th:action="@{/logout}" method="post"><button class="button button-small button-quiet" type="submit">Cerrar sesión</button></form>
+        </span>
     </nav>
 </header>
 
 <main class="page-content">
-    <h1>Events</h1>
-    <p><a class="button" th:href="@{/events/create}">Create event</a></p>
-
+    <section class="page-heading">
+        <div><p class="eyebrow">Encuentra tu próxima competencia</p><h1>Explorar eventos</h1></div>
+        <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/events/create}">Crear evento <span aria-hidden="true">&#43;</span></a>
+    </section>
     <form class="filter-form" th:action="@{/events}" method="get">
-        <label for="category">Category</label>
-        <input id="category" name="category" type="text" th:value="${category}">
-
-        <label for="location">Location</label>
-        <input id="location" name="location" type="text" th:value="${location}">
-
-        <label for="from">From</label>
-        <input id="from" name="from" type="date" th:value="${from}">
-
-        <label for="to">To</label>
-        <input id="to" name="to" type="date" th:value="${to}">
-
-        <button type="submit">Search</button>
-        <a th:href="@{/events}">Clear filters</a>
+        <label for="category">Juego o categoría<input id="category" name="category" type="text" placeholder="Ej.: juegos de pelea" th:value="${category}"></label>
+        <label for="location">Ubicación<input id="location" name="location" type="text" placeholder="Ciudad o recinto" th:value="${location}"></label>
+        <label for="from">Desde<input id="from" name="from" type="date" th:value="${from}"></label>
+        <label for="to">Hasta<input id="to" name="to" type="date" th:value="${to}"></label>
+        <div class="filter-actions"><button type="submit">Filtrar eventos</button><a class="clear-link" th:href="@{/events}">Limpiar</a></div>
     </form>
 
-    <section class="event-list">
-        <article class="event-item" th:each="event : ${events}">
-            <h2 th:text="${event.title}">Event title</h2>
-            <p th:text="${event.description}">Event description</p>
-            <p th:text="${event.location}">Event location</p>
-            <p th:text="${#temporals.format(event.startDate, 'MMM dd, yyyy HH:mm')}">Event date</p>
-            <a th:href="@{/events/{id}(id=${event.id})}">View details</a>
+    <section class="results-list" aria-label="Lista de eventos">
+        <article class="result-card" th:each="event : ${events}">
+            <div class="result-date"><span th:text="${#temporals.format(event.startDate, 'MM/yyyy')}">Mes/año</span><strong th:text="${#temporals.format(event.startDate, 'dd')}">Día</strong></div>
+            <div class="result-copy">
+                <p class="event-meta"><span th:text="${event.category}">Categoría</span> <span aria-hidden="true">/</span> <span th:text="${event.location}">Ubicación</span></p>
+                <h2 th:text="${event.title}">Nombre del evento</h2>
+                <p th:text="${event.description}">Descripción del evento</p>
+                <p th:text="${#temporals.format(event.startDate, 'dd/MM/yyyy · HH:mm')}">Fecha y hora</p>
+            </div>
+            <a class="result-link" th:href="@{/events/{id}(id=${event.id})}">Ver detalles <span aria-hidden="true">&#8594;</span></a>
         </article>
-        <p th:if="${#lists.isEmpty(events)}">No events match your filters.</p>
+        <p class="empty-state" th:if="${#lists.isEmpty(events)}">No hay eventos que coincidan. Prueba con otra ubicación o fecha.</p>
     </section>
 </main>
 </body>

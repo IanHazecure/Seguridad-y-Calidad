@@ -19,29 +19,29 @@ public class PageController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-<span class="nc" id="L22">    public PageController(EventRepository eventRepository,</span>
+    public PageController(EventRepository eventRepository,
                           UserRepository userRepository,
-                          PasswordEncoder passwordEncoder) {
-<span class="nc" id="L25">        this.eventRepository = eventRepository;</span>
-<span class="nc" id="L26">        this.userRepository = userRepository;</span>
-<span class="nc" id="L27">        this.passwordEncoder = passwordEncoder;</span>
-<span class="nc" id="L28">    }</span>
+<span class="fc" id="L24">                          PasswordEncoder passwordEncoder) {</span>
+<span class="fc" id="L25">        this.eventRepository = eventRepository;</span>
+<span class="fc" id="L26">        this.userRepository = userRepository;</span>
+<span class="fc" id="L27">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L28">    }</span>
 
     @GetMapping(&quot;/&quot;)
     public String home(Model model) {
-<span class="nc" id="L32">        model.addAttribute(&quot;featuredEvents&quot;, eventRepository.findByFeaturedTrueOrderByStartDateAsc());</span>
-<span class="nc" id="L33">        model.addAttribute(&quot;upcomingEvents&quot;, eventRepository.findAllByOrderByStartDateAsc());</span>
-<span class="nc" id="L34">        return &quot;home&quot;;</span>
+<span class="fc" id="L32">        model.addAttribute(&quot;featuredEvents&quot;, eventRepository.findByFeaturedTrueOrderByStartDateAsc());</span>
+<span class="fc" id="L33">        model.addAttribute(&quot;upcomingEvents&quot;, eventRepository.findAllByOrderByStartDateAsc());</span>
+<span class="fc" id="L34">        return &quot;home&quot;;</span>
     }
 
     @GetMapping(&quot;/login&quot;)
     public String login() {
-<span class="nc" id="L39">        return &quot;login&quot;;</span>
+<span class="fc" id="L39">        return &quot;login&quot;;</span>
     }
 
     @GetMapping(&quot;/register&quot;)
     public String register() {
-<span class="nc" id="L44">        return &quot;register&quot;;</span>
+<span class="fc" id="L44">        return &quot;register&quot;;</span>
     }
 
     @PostMapping(&quot;/register&quot;)
@@ -49,20 +49,20 @@ public class PageController {
                                @RequestParam String email,
                                @RequestParam String password,
                                RedirectAttributes redirectAttributes) {
-<span class="nc bnc" id="L52" title="All 2 branches missed.">        if (userRepository.existsByEmail(email)) {</span>
-<span class="nc" id="L53">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Email is already registered.&quot;);</span>
-<span class="nc" id="L54">            return &quot;redirect:/register&quot;;</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (userRepository.existsByEmail(email)) {</span>
+<span class="fc" id="L53">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Email is already registered.&quot;);</span>
+<span class="fc" id="L54">            return &quot;redirect:/register&quot;;</span>
         }
 
-<span class="nc" id="L57">        User user = new User(name, email, passwordEncoder.encode(password), &quot;USER&quot;);</span>
-<span class="nc" id="L58">        Profile profile = new Profile(user);</span>
-<span class="nc" id="L59">        profile.setUsername(name);</span>
-<span class="nc" id="L60">        profile.setNotificationsEnabled(true);</span>
-<span class="nc" id="L61">        user.setProfile(profile);</span>
-<span class="nc" id="L62">        userRepository.save(user);</span>
+<span class="fc" id="L57">        User user = new User(name, email, passwordEncoder.encode(password), &quot;USER&quot;);</span>
+<span class="fc" id="L58">        Profile profile = new Profile(user);</span>
+<span class="fc" id="L59">        profile.setUsername(name);</span>
+<span class="fc" id="L60">        profile.setNotificationsEnabled(true);</span>
+<span class="fc" id="L61">        user.setProfile(profile);</span>
+<span class="fc" id="L62">        userRepository.save(user);</span>
 
-<span class="nc" id="L64">        redirectAttributes.addFlashAttribute(&quot;registered&quot;, &quot;Registration completed. You can now log in.&quot;);</span>
-<span class="nc" id="L65">        return &quot;redirect:/login&quot;;</span>
+<span class="fc" id="L64">        redirectAttributes.addFlashAttribute(&quot;registered&quot;, &quot;Registration completed. You can now log in.&quot;);</span>
+<span class="fc" id="L65">        return &quot;redirect:/login&quot;;</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

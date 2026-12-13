@@ -1,0 +1,146 @@
+-------------------------------------------------------------------------------
+Test set: com.gamerevents.controller.EventControllerTest
+-------------------------------------------------------------------------------
+Tests run: 21, Failures: 10, Errors: 0, Skipped: 0, Time elapsed: 0.402 s <<< FAILURE! -- in com.gamerevents.controller.EventControllerTest
+com.gamerevents.controller.EventControllerTest.createEventPostForbiddenForNonAdmin -- Time elapsed: 0.064 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Only administrators can create events."
+);
+-> at com.gamerevents.controller.EventControllerTest.createEventPostForbiddenForNonAdmin(EventControllerTest.java:150)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Solo los administradores pueden crear eventos."
+);
+-> at com.gamerevents.controller.EventController.createEvent(EventController.java:86)
+
+	at com.gamerevents.controller.EventControllerTest.createEventPostForbiddenForNonAdmin(EventControllerTest.java:150)
+
+com.gamerevents.controller.EventControllerTest.createEventForm -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "Create event"
+ but was: "Crear evento"
+	at com.gamerevents.controller.EventControllerTest.createEventForm(EventControllerTest.java:127)
+
+com.gamerevents.controller.EventControllerTest.eventDetailsNotFound -- Time elapsed: 0.010 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Event not found."
+);
+-> at com.gamerevents.controller.EventControllerTest.eventDetailsNotFound(EventControllerTest.java:356)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "No se encontró el evento."
+);
+-> at com.gamerevents.controller.EventController.lambda$3(EventController.java:176)
+
+	at com.gamerevents.controller.EventControllerTest.eventDetailsNotFound(EventControllerTest.java:356)
+
+com.gamerevents.controller.EventControllerTest.updateEventNotFound -- Time elapsed: 0.010 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "You cannot edit this event."
+);
+-> at com.gamerevents.controller.EventControllerTest.updateEventNotFound(EventControllerTest.java:290)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "No tienes permiso para editar este evento."
+);
+-> at com.gamerevents.controller.EventController.updateEvent(EventController.java:142)
+
+	at com.gamerevents.controller.EventControllerTest.updateEventNotFound(EventControllerTest.java:290)
+
+com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForNonAdmin -- Time elapsed: 0.010 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Only administrators can create events."
+);
+-> at com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForNonAdmin(EventControllerTest.java:135)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Solo los administradores pueden crear eventos."
+);
+-> at com.gamerevents.controller.EventController.createEvent(EventController.java:60)
+
+	at com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForNonAdmin(EventControllerTest.java:135)
+
+com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForAnonymous -- Time elapsed: 0.008 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Only administrators can create events."
+);
+-> at com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForAnonymous(EventControllerTest.java:143)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "Solo los administradores pueden crear eventos."
+);
+-> at com.gamerevents.controller.EventController.createEvent(EventController.java:60)
+
+	at com.gamerevents.controller.EventControllerTest.createEventFormForbiddenForAnonymous(EventControllerTest.java:143)
+
+com.gamerevents.controller.EventControllerTest.updateEventWithInvalidDates -- Time elapsed: 0.007 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "End date must be after start date."
+);
+-> at com.gamerevents.controller.EventControllerTest.updateEventWithInvalidDates(EventControllerTest.java:311)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "La fecha de término debe ser posterior a la fecha de inicio."
+);
+-> at com.gamerevents.controller.EventController.updateEvent(EventController.java:146)
+
+	at com.gamerevents.controller.EventControllerTest.updateEventWithInvalidDates(EventControllerTest.java:311)
+
+com.gamerevents.controller.EventControllerTest.createEventWithInvalidDatesRedirectsBack -- Time elapsed: 0.033 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "End date must be after start date."
+);
+-> at com.gamerevents.controller.EventControllerTest.createEventWithInvalidDatesRedirectsBack(EventControllerTest.java:160)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "La fecha de término debe ser posterior a la fecha de inicio."
+);
+-> at com.gamerevents.controller.EventController.createEvent(EventController.java:90)
+
+	at com.gamerevents.controller.EventControllerTest.createEventWithInvalidDatesRedirectsBack(EventControllerTest.java:160)
+
+com.gamerevents.controller.EventControllerTest.editEventByOwner -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "Edit event"
+ but was: "Editar evento"
+	at com.gamerevents.controller.EventControllerTest.editEventByOwner(EventControllerTest.java:234)
+
+com.gamerevents.controller.EventControllerTest.editEventForbiddenForNonOwner -- Time elapsed: 0.006 s <<< FAILURE!
+Argument(s) are different! Wanted:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "You cannot edit this event."
+);
+-> at com.gamerevents.controller.EventControllerTest.editEventForbiddenForNonOwner(EventControllerTest.java:258)
+Actual invocations have different arguments at position [1]:
+redirectAttributes.addFlashAttribute(
+    "error",
+    "No tienes permiso para editar este evento."
+);
+-> at com.gamerevents.controller.EventController.lambda$0(EventController.java:109)
+
+	at com.gamerevents.controller.EventControllerTest.editEventForbiddenForNonOwner(EventControllerTest.java:258)
+

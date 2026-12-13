@@ -9,12 +9,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
 
 @RestControllerAdvice
-<span class="nc" id="L12">public class ApiExceptionHandler {</span>
+<span class="fc" id="L12">public class ApiExceptionHandler {</span>
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity&lt;Map&lt;String, String&gt;&gt; handleValidation(MethodArgumentNotValidException exception) {
-<span class="nc" id="L16">        return ResponseEntity.status(HttpStatus.BAD_REQUEST)</span>
-<span class="nc" id="L17">                .body(Map.of(&quot;error&quot;, &quot;Invalid request data&quot;));</span>
+<span class="fc" id="L16">        return ResponseEntity.status(HttpStatus.BAD_REQUEST)</span>
+<span class="fc" id="L17">                .body(Map.of(&quot;error&quot;, &quot;Invalid request data&quot;));</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

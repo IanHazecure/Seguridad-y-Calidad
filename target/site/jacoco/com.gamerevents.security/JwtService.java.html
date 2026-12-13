@@ -18,41 +18,41 @@ public class JwtService {
     private final SecretKey signingKey;
     private final long expirationMs;
 
-<span class="nc" id="L21">    public JwtService(@Value(&quot;${jwt.secret}&quot;) String secret,</span>
-                      @Value(&quot;${jwt.expiration-ms}&quot;) long expirationMs) {
-<span class="nc" id="L23">        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));</span>
-<span class="nc" id="L24">        this.expirationMs = expirationMs;</span>
-<span class="nc" id="L25">    }</span>
+    public JwtService(@Value(&quot;${jwt.secret}&quot;) String secret,
+<span class="fc" id="L22">                      @Value(&quot;${jwt.expiration-ms}&quot;) long expirationMs) {</span>
+<span class="fc" id="L23">        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L24">        this.expirationMs = expirationMs;</span>
+<span class="fc" id="L25">    }</span>
 
     public String generateToken(Authentication authentication) {
-<span class="nc" id="L28">        Date issuedAt = new Date();</span>
-<span class="nc" id="L29">        return Jwts.builder()</span>
-<span class="nc" id="L30">                .subject(authentication.getName())</span>
-<span class="nc" id="L31">                .issuedAt(issuedAt)</span>
-<span class="nc" id="L32">                .expiration(new Date(issuedAt.getTime() + expirationMs))</span>
-<span class="nc" id="L33">                .signWith(signingKey)</span>
-<span class="nc" id="L34">                .compact();</span>
+<span class="fc" id="L28">        Date issuedAt = new Date();</span>
+<span class="fc" id="L29">        return Jwts.builder()</span>
+<span class="fc" id="L30">                .subject(authentication.getName())</span>
+<span class="fc" id="L31">                .issuedAt(issuedAt)</span>
+<span class="fc" id="L32">                .expiration(new Date(issuedAt.getTime() + expirationMs))</span>
+<span class="fc" id="L33">                .signWith(signingKey)</span>
+<span class="fc" id="L34">                .compact();</span>
     }
 
     public String extractUsername(String token) {
-<span class="nc" id="L38">        return extractClaim(token, Claims::getSubject);</span>
+<span class="fc" id="L38">        return extractClaim(token, Claims::getSubject);</span>
     }
 
     public boolean isTokenValid(String token) {
         try {
-<span class="nc bnc" id="L43" title="All 2 branches missed.">            return extractUsername(token) != null;</span>
-<span class="nc" id="L44">        } catch (RuntimeException exception) {</span>
-<span class="nc" id="L45">            return false;</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">            return extractUsername(token) != null;</span>
+<span class="fc" id="L44">        } catch (RuntimeException exception) {</span>
+<span class="fc" id="L45">            return false;</span>
         }
     }
 
     private &lt;T&gt; T extractClaim(String token, Function&lt;Claims, T&gt; claimsResolver) {
-<span class="nc" id="L50">        Claims claims = Jwts.parser()</span>
-<span class="nc" id="L51">                .verifyWith(signingKey)</span>
-<span class="nc" id="L52">                .build()</span>
-<span class="nc" id="L53">                .parseSignedClaims(token)</span>
-<span class="nc" id="L54">                .getPayload();</span>
-<span class="nc" id="L55">        return claimsResolver.apply(claims);</span>
+<span class="fc" id="L50">        Claims claims = Jwts.parser()</span>
+<span class="fc" id="L51">                .verifyWith(signingKey)</span>
+<span class="fc" id="L52">                .build()</span>
+<span class="fc" id="L53">                .parseSignedClaims(token)</span>
+<span class="fc" id="L54">                .getPayload();</span>
+<span class="fc" id="L55">        return claimsResolver.apply(claims);</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

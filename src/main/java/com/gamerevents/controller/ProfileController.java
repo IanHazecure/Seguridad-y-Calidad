@@ -50,7 +50,7 @@ public class ProfileController {
         profile.setNotificationsEnabled(notificationsEnabled);
         userRepository.save(user);
 
-        redirectAttributes.addFlashAttribute("updated", "Profile updated successfully.");
+        redirectAttributes.addFlashAttribute("updated", "Perfil actualizado correctamente.");
         return "redirect:/profile";
     }
 

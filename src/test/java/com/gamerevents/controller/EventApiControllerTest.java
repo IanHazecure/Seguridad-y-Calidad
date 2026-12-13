@@ -69,8 +69,15 @@ class EventApiControllerTest {
     }
 
     private UserDetails userDetails(String email) {
+        return userDetails(email, "ROLE_ADMIN");
+    }
+
+    private UserDetails userDetails(String email, String authority) {
         UserDetails userDetails = mock(UserDetails.class);
         when(userDetails.getUsername()).thenReturn(email);
+        java.util.Collection<? extends org.springframework.security.core.GrantedAuthority> granted =
+                List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority(authority));
+        org.mockito.Mockito.doReturn(granted).when(userDetails).getAuthorities();
         return userDetails;
     }
 
@@ -158,6 +165,22 @@ class EventApiControllerTest {
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         verify(gameRepository).save(any(Game.class));
         assertThat(response.getBody().games()).containsExactly("Melee");
+    }
+
+    @Test
+    void createEventForbiddenForNonAdmin() {
+        var response = controller.createEvent(request(), userDetails("u@test.com", "ROLE_USER"));
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertThat(response.getBody()).isNull();
+        verify(userRepository, never()).findByEmail(any());
+        verify(eventRepository, never()).save(any());
+    }
+
+    @Test
+    void createEventForbiddenForAnonymous() {
+        var response = controller.createEvent(request(), null);
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        verify(eventRepository, never()).save(any());
     }
 
     @Test

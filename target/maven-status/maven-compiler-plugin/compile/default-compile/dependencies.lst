@@ -6,8 +6,8 @@ classpath:C:\Users\Felipe\.m2\repository\tools\jackson\core\jackson-core\3.1.8\j
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.2.0\spring-boot-starter-tomcat-4.2.0.jar	4763:1795469031432
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.2.0\spring-boot-starter-tomcat-runtime-4.2.0.jar	4743:1795469031560
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-web-server\4.2.0\spring-boot-web-server-4.2.0.jar	185845:1795469031557
-classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.47\tomcat-embed-core-10.1.47.jar	3650904:1795468295454
-classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.47\tomcat-embed-websocket-10.1.47.jar	283936:1795468295719
+classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.63\tomcat-embed-core-10.1.63.jar	3800142:1797137135671
+classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.63\tomcat-embed-websocket-10.1.63.jar	295433:1797137135777
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.2.0\spring-boot-tomcat-4.2.0.jar	134445:1795469031644
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.2.0\spring-boot-http-converter-4.2.0.jar	48845:1795469033077
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot\4.2.0\spring-boot-4.2.0.jar	1395854:1795469032134
@@ -24,8 +24,8 @@ classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-st
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar	4741:1795469032703
 classpath:C:\Users\Felipe\.m2\repository\ch\qos\logback\logback-classic\1.6.6\logback-classic-1.6.6.jar	292546:1795469032814
 classpath:C:\Users\Felipe\.m2\repository\ch\qos\logback\logback-core\1.6.6\logback-core-1.6.6.jar	653899:1795469032836
-classpath:C:\Users\Felipe\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar	23834:1793039338407
-classpath:C:\Users\Felipe\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar	348513:1793039338359
+classpath:C:\Users\Felipe\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.26.1\log4j-to-slf4j-2.26.1.jar	24196:1797137135951
+classpath:C:\Users\Felipe\.m2\repository\org\apache\logging\log4j\log4j-api\2.26.1\log4j-api-2.26.1.jar	351428:1797137135773
 classpath:C:\Users\Felipe\.m2\repository\org\slf4j\jul-to-slf4j\2.0.20\jul-to-slf4j-2.0.20.jar	6345:1795469032885
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.2.0\spring-boot-autoconfigure-4.2.0.jar	374044:1795469033006
 classpath:C:\Users\Felipe\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar	26378:1792970896252
@@ -69,7 +69,7 @@ classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-tr
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\spring-jdbc\7.1.0\spring-jdbc-7.1.0.jar	491425:1795469035598
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-starter-validation\4.2.0\spring-boot-starter-validation-4.2.0.jar	4765:1795469035602
 classpath:C:\Users\Felipe\.m2\repository\org\springframework\boot\spring-boot-validation\4.2.0\spring-boot-validation-4.2.0.jar	15216:1795469035838
-classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.47\tomcat-embed-el-10.1.47.jar	264304:1795468296064
+classpath:C:\Users\Felipe\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.63\tomcat-embed-el-10.1.63.jar	270973:1797137135765
 classpath:C:\Users\Felipe\.m2\repository\org\hibernate\validator\hibernate-validator\9.1.6.Final\hibernate-validator-9.1.6.Final.jar	1409428:1795469036096
 classpath:C:\Users\Felipe\.m2\repository\jakarta\validation\jakarta.validation-api\3.1.1\jakarta.validation-api-3.1.1.jar	106136:1793597906308
 classpath:C:\Users\Felipe\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar	62672:1792970898413

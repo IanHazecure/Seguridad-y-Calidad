@@ -6,7 +6,6 @@ com\gamerevents\controller\ProfileController.class
 com\gamerevents\controller\AuthApiController.class
 com\gamerevents\dto\EventResponse.class
 com\gamerevents\controller\ApiExceptionHandler.class
-com\gamerevents\repository\ProfileRepository.class
 com\gamerevents\security\JwtService.class
 com\gamerevents\model\Profile.class
 com\gamerevents\config\SecurityConfig.class

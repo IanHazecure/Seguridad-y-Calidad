@@ -121,7 +121,7 @@ class EventControllerTest {
 
     @Test
     void createEventForm() {
-        String view = controller.createEvent(model);
+        String view = controller.createEvent(userDetails("admin@test.com", "ROLE_ADMIN"), model, redirectAttributes);
         assertThat(view).isEqualTo("event-form");
         assertThat(model.getAttribute("event")).isInstanceOf(Event.class);
         assertThat(model.getAttribute("formTitle")).isEqualTo("Create event");
@@ -129,8 +129,32 @@ class EventControllerTest {
     }
 
     @Test
+    void createEventFormForbiddenForNonAdmin() {
+        String view = controller.createEvent(userDetails("u@test.com", "ROLE_USER"), model, redirectAttributes);
+        assertThat(view).isEqualTo("redirect:/events");
+        verify(redirectAttributes).addFlashAttribute("error", "Only administrators can create events.");
+        assertThat(model.getAttribute("event")).isNull();
+    }
+
+    @Test
+    void createEventFormForbiddenForAnonymous() {
+        String view = controller.createEvent(null, model, redirectAttributes);
+        assertThat(view).isEqualTo("redirect:/events");
+        verify(redirectAttributes).addFlashAttribute("error", "Only administrators can create events.");
+    }
+
+    @Test
+    void createEventPostForbiddenForNonAdmin() {
+        String view = createPost(userDetails("u@test.com", "ROLE_USER"));
+        assertThat(view).isEqualTo("redirect:/events");
+        verify(redirectAttributes).addFlashAttribute("error", "Only administrators can create events.");
+        verify(eventRepository, never()).save(any());
+        verify(userRepository, never()).findByEmail(any());
+    }
+
+    @Test
     void createEventWithInvalidDatesRedirectsBack() {
-        String view = controller.createEvent(userDetails("u@test.com"), "T", "D", END, START, "L", "A", "C",
+        String view = controller.createEvent(userDetails("u@test.com", "ROLE_ADMIN"), "T", "D", END, START, "L", "A", "C",
                 "G", "P", "O", false, false, false, redirectAttributes);
         assertThat(view).isEqualTo("redirect:/events/create");
         verify(redirectAttributes).addFlashAttribute("error", "End date must be after start date.");
@@ -149,7 +173,7 @@ class EventControllerTest {
             return event;
         });
 
-        String view = createPost(userDetails("u@test.com"));
+        String view = createPost(userDetails("u@test.com", "ROLE_ADMIN"));
 
         assertThat(view).isEqualTo("redirect:/events/42");
         ArgumentCaptor<Event> captor = ArgumentCaptor.forClass(Event.class);
@@ -177,7 +201,7 @@ class EventControllerTest {
             return event;
         });
 
-        String view = createPost(userDetails("u@test.com"));
+        String view = createPost(userDetails("u@test.com", "ROLE_ADMIN"));
 
         assertThat(view).isEqualTo("redirect:/events/43");
         ArgumentCaptor<Game> gameCaptor = ArgumentCaptor.forClass(Game.class);
@@ -192,7 +216,7 @@ class EventControllerTest {
     @Test
     void createEventWithUnknownUserThrows() {
         when(userRepository.findByEmail("ghost@test.com")).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> createPost(userDetails("ghost@test.com")))
+        assertThatThrownBy(() -> createPost(userDetails("ghost@test.com", "ROLE_ADMIN")))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("Authenticated user was not found");
     }
@@ -201,7 +225,7 @@ class EventControllerTest {
     void editEventByOwner() {
         Event event = new Event();
         event.setCreatedBy(user("owner@test.com"));
-        when(eventRepository.findById(5L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(5L)).thenReturn(Optional.of(event));
 
         String view = controller.editEvent(5L, userDetails("owner@test.com", "ROLE_USER"), model, redirectAttributes);
 
@@ -215,7 +239,7 @@ class EventControllerTest {
     void editEventByAdmin() {
         Event event = new Event();
         event.setCreatedBy(user("owner@test.com"));
-        when(eventRepository.findById(5L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(5L)).thenReturn(Optional.of(event));
 
         String view = controller.editEvent(5L, userDetails("admin@test.com", "ROLE_ADMIN"), model, redirectAttributes);
 
@@ -226,7 +250,7 @@ class EventControllerTest {
     void editEventForbiddenForNonOwner() {
         Event event = new Event();
         event.setCreatedBy(user("owner@test.com"));
-        when(eventRepository.findById(5L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(5L)).thenReturn(Optional.of(event));
 
         String view = controller.editEvent(5L, userDetails("other@test.com", "ROLE_USER"), model, redirectAttributes);
 
@@ -238,7 +262,7 @@ class EventControllerTest {
     @Test
     void editEventWithoutCreatorForbiddenForNonAdmin() {
         Event event = new Event();
-        when(eventRepository.findById(5L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(5L)).thenReturn(Optional.of(event));
 
         String view = controller.editEvent(5L, userDetails("other@test.com", "ROLE_USER"), model, redirectAttributes);
 
@@ -247,9 +271,10 @@ class EventControllerTest {
 
     @Test
     void editEventNotFoundRedirects() {
-        when(eventRepository.findById(99L)).thenReturn(Optional.empty());
+        when(eventRepository.findDetailedById(99L)).thenReturn(Optional.empty());
         String view = controller.editEvent(99L, userDetails("u@test.com"), model, redirectAttributes);
         assertThat(view).isEqualTo("redirect:/events");
+        verify(redirectAttributes).addFlashAttribute("error", "Event not found.");
     }
 
     private String updatePost(long id, UserDetails userDetails, LocalDateTime start, LocalDateTime end) {
@@ -259,7 +284,7 @@ class EventControllerTest {
 
     @Test
     void updateEventNotFound() {
-        when(eventRepository.findById(9L)).thenReturn(Optional.empty());
+        when(eventRepository.findDetailedById(9L)).thenReturn(Optional.empty());
         String view = updatePost(9L, userDetails("u@test.com"), START, END);
         assertThat(view).isEqualTo("redirect:/events");
         verify(redirectAttributes).addFlashAttribute("error", "You cannot edit this event.");
@@ -270,7 +295,7 @@ class EventControllerTest {
     void updateEventForbidden() {
         Event event = new Event();
         event.setCreatedBy(user("owner@test.com"));
-        when(eventRepository.findById(9L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(9L)).thenReturn(Optional.of(event));
         String view = updatePost(9L, userDetails("other@test.com", "ROLE_USER"), START, END);
         assertThat(view).isEqualTo("redirect:/events");
         verify(eventRepository, never()).save(any());
@@ -280,7 +305,7 @@ class EventControllerTest {
     void updateEventWithInvalidDates() {
         Event event = new Event();
         event.setCreatedBy(user("owner@test.com"));
-        when(eventRepository.findById(9L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(9L)).thenReturn(Optional.of(event));
         String view = updatePost(9L, userDetails("owner@test.com", "ROLE_USER"), END, START);
         assertThat(view).isEqualTo("redirect:/events/9/edit");
         verify(redirectAttributes).addFlashAttribute("error", "End date must be after start date.");
@@ -293,7 +318,7 @@ class EventControllerTest {
         event.setCreatedBy(user("owner@test.com"));
         event.getGames().add(new Game("Old", "OldPlatform"));
         Game game = new Game("Melee", "GameCube");
-        when(eventRepository.findById(9L)).thenReturn(Optional.of(event));
+        when(eventRepository.findDetailedById(9L)).thenReturn(Optional.of(event));
         when(gameRepository.findByName("Melee")).thenReturn(Optional.of(game));
 
         String view = updatePost(9L, userDetails("owner@test.com", "ROLE_USER"), START, END);

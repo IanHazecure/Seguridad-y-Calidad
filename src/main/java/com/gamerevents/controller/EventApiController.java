@@ -9,6 +9,7 @@ import com.gamerevents.repository.EventRepository;
 import com.gamerevents.repository.GameRepository;
 import com.gamerevents.repository.UserRepository;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -55,6 +56,9 @@ public class EventApiController {
     @PostMapping
     public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request,
                              @AuthenticationPrincipal UserDetails userDetails) {
+        if (!isAdmin(userDetails)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         User user = userRepository.findByEmail(userDetails.getUsername())
                 .orElseThrow(() -> new IllegalStateException("Authenticated user was not found"));
         Game game = gameRepository.findByName(request.gameName())
@@ -66,6 +70,11 @@ public class EventApiController {
         event.getGames().add(game);
         Event savedEvent = eventRepository.save(event);
         return ResponseEntity.ok(toResponse(savedEvent));
+    }
+
+    private boolean isAdmin(UserDetails userDetails) {
+        return userDetails != null && userDetails.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
     }
 
     private EventResponse toResponse(Event event) {

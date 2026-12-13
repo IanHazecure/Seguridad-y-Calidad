@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,59 +8,72 @@
 </head>
 <body>
 <header class="site-header">
-    <a class="brand" th:href="@{/}">Gamer Events</a>
-    <nav>
-        <a th:href="@{/events}">Events</a>
-        <span sec:authorize="isAnonymous()">
-            <a th:href="@{/login}">Login</a>
-            <a th:href="@{/register}">Register</a>
+    <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">G</span>Gamer Events</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-link is-current" th:href="@{/}">Inicio</a>
+        <a class="nav-link" th:href="@{/events}">Eventos</a>
+        <span class="nav-account" sec:authorize="isAnonymous()">
+            <a class="nav-link" th:href="@{/login}">Iniciar sesión</a>
+            <a class="button button-small" th:href="@{/register}">Crear cuenta</a>
         </span>
-        <span sec:authorize="isAuthenticated()">
-            <a th:href="@{/profile}">Profile</a>
-            <form th:action="@{/logout}" method="post">
-                <button type="submit">Log out</button>
-            </form>
+        <span class="nav-account" sec:authorize="isAuthenticated()">
+            <a class="nav-link" th:href="@{/profile}">Mi perfil</a>
+            <form th:action="@{/logout}" method="post"><button class="button button-small button-quiet" type="submit">Cerrar sesión</button></form>
         </span>
     </nav>
 </header>
 
-<main class="page-content">
+<main class="page-content home-content">
     <section class="intro-section">
-        <h1>Proximos eventos</h1>
-        <p>Encuentra torneos cerca de ti.</p>
-        <a class="button" th:href="@{/events}">Browse events</a>
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> Comunidad gamer</p>
+            <h1>Tu próximo torneo<br><span>empieza aquí.</span></h1>
+            <p class="hero-description">Descubre eventos, conecta con tu comunidad y prepárate para competir.</p>
+            <a class="button button-primary" th:href="@{/events}">Explorar eventos <span aria-hidden="true">&#8594;</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="hero-art-ring"></div>
+            <div class="hero-art-core">GE</div>
+            <span class="hero-art-label">JUGAR<br>EN COMUNIDAD</span>
+            <span class="hero-art-index">GAMER EVENTS</span>
+        </div>
+        <div class="hero-bottomline"><span>LA COMUNIDAD SE ENCUENTRA AQUÍ</span><span>DESCUBRE EVENTOS <b aria-hidden="true">&#8595;</b></span></div>
     </section>
 
-    <section>
-        <h2>Featured events</h2>
-        <div class="event-list">
-            <article class="event-item" th:each="event : ${featuredEvents}">
-                <h3 th:text="${event.title}">Event title</h3>
-                <p th:text="${event.description}">Event description</p>
-                <p th:text="${#temporals.format(event.startDate, 'MMM dd, yyyy')}">Event date</p>
+    <section class="content-section" aria-labelledby="featured-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">Selección de la comunidad</p><h2 id="featured-heading">Eventos destacados</h2></div>
+            <a class="text-link" th:href="@{/events}">Ver todos <span aria-hidden="true">&#8594;</span></a>
+        </div>
+        <div class="event-grid">
+            <article class="event-card featured-card" th:each="event, eventStat : ${featuredEvents}">
+                <div class="event-card-art" th:classappend="${eventStat.index % 3 == 0 ? ' art-coral' : (eventStat.index % 3 == 1 ? ' art-lime' : ' art-blue')}" aria-hidden="true">
+                    <span class="art-kicker">TORNEO DESTACADO</span><span class="art-glyph" th:text="${event.category}">Categoría del evento</span>
+                </div>
+                <div class="event-card-body">
+                    <p class="event-meta" th:text="${#temporals.format(event.startDate, 'dd/MM/yyyy · HH:mm')}">Fecha y hora</p>
+                    <h3 th:text="${event.title}">Event title</h3>
+                    <p class="event-summary" th:text="${event.description}">Event description</p>
+                    <a class="card-link" th:href="@{/events/{id}(id=${event.id})}">Ver detalles <span aria-hidden="true">&#8599;</span></a>
+                </div>
             </article>
-            <p th:if="${#lists.isEmpty(featuredEvents)}">No vents available.</p>
+            <p class="empty-state" th:if="${#lists.isEmpty(featuredEvents)}">Todavía no hay eventos destacados. Explora todos los eventos o vuelve pronto.</p>
         </div>
     </section>
 
-
-
-    <section>
-        <h2>Upcomingg</h2>
-        <div class="event-list">
-            <article class="event-item" th:each="event : ${upcomingEvents}">
-                <h3 th:text="${event.title}">Event title</h3>
-                <p th:text="${event.location}">Event location</p>
-                <a th:href="@{/events/{id}(id=${event.id})}">View details</a>
-            </article>
+    <section class="content-section upcoming-section" aria-labelledby="upcoming-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">Próximas fechas</p><h2 id="upcoming-heading">En el calendario</h2></div>
+            <a class="text-link" th:href="@{/events}">Explorar eventos <span aria-hidden="true">&#8594;</span></a>
         </div>
-    </section>
-
-
-
-    <section class="partners-section">
-        <h2>Auspiciadores</h2>
-        <p>blank testss</p>
+        <div class="upcoming-list">
+            <article class="upcoming-item" th:each="event : ${upcomingEvents}">
+                <div class="upcoming-date"><span th:text="${#temporals.format(event.startDate, 'MM')}">Mes</span><strong th:text="${#temporals.format(event.startDate, 'dd')}">Día</strong></div>
+                <div class="upcoming-info"><p class="event-meta" th:text="${event.location}">Ubicación</p><h3 th:text="${event.title}">Nombre del evento</h3></div>
+                <a class="upcoming-link" th:href="@{/events/{id}(id=${event.id})}" th:aria-label="|Ver detalles de ${event.title}|"><span aria-hidden="true">&#8599;</span></a>
+            </article>
+            <p class="empty-state" th:if="${#lists.isEmpty(upcomingEvents)}">Todavía no hay eventos próximos.</p>
+        </div>
     </section>
 </main>
 </body>

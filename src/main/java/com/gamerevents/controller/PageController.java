@@ -50,7 +50,7 @@ public class PageController {
                                @RequestParam String password,
                                RedirectAttributes redirectAttributes) {
         if (userRepository.existsByEmail(email)) {
-            redirectAttributes.addFlashAttribute("error", "Email is already registered.");
+            redirectAttributes.addFlashAttribute("error", "Este correo electrónico ya está registrado.");
             return "redirect:/register";
         }
 
@@ -61,7 +61,7 @@ public class PageController {
         user.setProfile(profile);
         userRepository.save(user);
 
-        redirectAttributes.addFlashAttribute("registered", "Registration completed. You can now log in.");
+        redirectAttributes.addFlashAttribute("registered", "Registro completado. Ya puedes iniciar sesión.");
         return "redirect:/login";
     }
 }

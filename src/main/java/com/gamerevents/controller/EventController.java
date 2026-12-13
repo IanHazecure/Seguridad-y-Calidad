@@ -53,9 +53,15 @@ public class EventController {
     }
 
     @GetMapping("/events/create")
-    public String createEvent(Model model) {
+    public String createEvent(@AuthenticationPrincipal UserDetails userDetails,
+                              Model model,
+                              RedirectAttributes redirectAttributes) {
+        if (!isAdmin(userDetails)) {
+            redirectAttributes.addFlashAttribute("error", "Solo los administradores pueden crear eventos.");
+            return "redirect:/events";
+        }
         model.addAttribute("event", new Event());
-        model.addAttribute("formTitle", "Create event");
+        model.addAttribute("formTitle", "Crear evento");
         model.addAttribute("formAction", "/events/create");
         return "event-form";
     }
@@ -76,8 +82,12 @@ public class EventController {
                               @RequestParam(defaultValue = "false") boolean parkingAvailable,
                               @RequestParam(defaultValue = "false") boolean publicTransportAvailable,
                               RedirectAttributes redirectAttributes) {
+        if (!isAdmin(userDetails)) {
+            redirectAttributes.addFlashAttribute("error", "Solo los administradores pueden crear eventos.");
+            return "redirect:/events";
+        }
         if (!endDate.isAfter(startDate)) {
-            redirectAttributes.addFlashAttribute("error", "End date must be after start date.");
+            redirectAttributes.addFlashAttribute("error", "La fecha de término debe ser posterior a la fecha de inicio.");
             return "redirect:/events/create";
         }
 
@@ -93,18 +103,21 @@ public class EventController {
                             @AuthenticationPrincipal UserDetails userDetails,
                             Model model,
                             RedirectAttributes redirectAttributes) {
-        return eventRepository.findById(id)
+        return eventRepository.findDetailedById(id)
                 .map(event -> {
                     if (!canManage(event, userDetails)) {
-                        redirectAttributes.addFlashAttribute("error", "You cannot edit this event.");
+                        redirectAttributes.addFlashAttribute("error", "No tienes permiso para editar este evento.");
                         return "redirect:/events";
                     }
                     model.addAttribute("event", event);
-                    model.addAttribute("formTitle", "Edit event");
+                    model.addAttribute("formTitle", "Editar evento");
                     model.addAttribute("formAction", "/events/" + id + "/edit");
                     return "event-form";
                 })
-                .orElseGet(() -> "redirect:/events");
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute("error", "Event not found.");
+                    return "redirect:/events";
+                });
     }
 
     @PostMapping("/events/{id}/edit")
@@ -124,13 +137,13 @@ public class EventController {
                               @RequestParam(defaultValue = "false") boolean parkingAvailable,
                               @RequestParam(defaultValue = "false") boolean publicTransportAvailable,
                               RedirectAttributes redirectAttributes) {
-        Event event = eventRepository.findById(id).orElse(null);
+        Event event = eventRepository.findDetailedById(id).orElse(null);
         if (event == null || !canManage(event, userDetails)) {
-            redirectAttributes.addFlashAttribute("error", "You cannot edit this event.");
+            redirectAttributes.addFlashAttribute("error", "No tienes permiso para editar este evento.");
             return "redirect:/events";
         }
         if (!endDate.isAfter(startDate)) {
-            redirectAttributes.addFlashAttribute("error", "End date must be after start date.");
+            redirectAttributes.addFlashAttribute("error", "La fecha de término debe ser posterior a la fecha de inicio.");
             return "redirect:/events/" + id + "/edit";
         }
 
@@ -160,7 +173,7 @@ public class EventController {
                     return "event-details";
                 })
                 .orElseGet(() -> {
-                    redirectAttributes.addFlashAttribute("error", "Event not found.");
+                    redirectAttributes.addFlashAttribute("error", "No se encontró el evento.");
                     return "redirect:/events";
                 });
     }
@@ -199,10 +212,13 @@ public class EventController {
                 .orElseThrow(() -> new IllegalStateException("Authenticated user was not found"));
     }
 
+    private boolean isAdmin(UserDetails userDetails) {
+        return userDetails != null && userDetails.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+    }
+
     private boolean canManage(Event event, UserDetails userDetails) {
-        boolean administrator = userDetails.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
-        return administrator || (event.getCreatedBy() != null
+        return isAdmin(userDetails) || (event.getCreatedBy() != null
                 && event.getCreatedBy().getEmail().equals(userDetails.getUsername()));
     }
 }

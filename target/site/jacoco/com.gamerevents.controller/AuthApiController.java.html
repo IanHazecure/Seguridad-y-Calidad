@@ -28,36 +28,36 @@ public class AuthApiController {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-<span class="nc" id="L31">    public AuthApiController(AuthenticationManager authenticationManager,</span>
+    public AuthApiController(AuthenticationManager authenticationManager,
                              UserRepository userRepository,
                              PasswordEncoder passwordEncoder,
-                             JwtService jwtService) {
-<span class="nc" id="L35">        this.authenticationManager = authenticationManager;</span>
-<span class="nc" id="L36">        this.userRepository = userRepository;</span>
-<span class="nc" id="L37">        this.passwordEncoder = passwordEncoder;</span>
-<span class="nc" id="L38">        this.jwtService = jwtService;</span>
-<span class="nc" id="L39">    }</span>
+<span class="fc" id="L34">                             JwtService jwtService) {</span>
+<span class="fc" id="L35">        this.authenticationManager = authenticationManager;</span>
+<span class="fc" id="L36">        this.userRepository = userRepository;</span>
+<span class="fc" id="L37">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L38">        this.jwtService = jwtService;</span>
+<span class="fc" id="L39">    }</span>
 
     @PostMapping(&quot;/register&quot;)
     public ResponseEntity&lt;Void&gt; register(@Valid @RequestBody RegisterRequest request) {
-<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (userRepository.existsByEmail(request.email())) {</span>
-<span class="nc" id="L44">            return ResponseEntity.status(HttpStatus.CONFLICT).build();</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (userRepository.existsByEmail(request.email())) {</span>
+<span class="fc" id="L44">            return ResponseEntity.status(HttpStatus.CONFLICT).build();</span>
         }
 
-<span class="nc" id="L47">        User user = new User(request.name(), request.email(), passwordEncoder.encode(request.password()), &quot;USER&quot;);</span>
-<span class="nc" id="L48">        Profile profile = new Profile(user);</span>
-<span class="nc" id="L49">        profile.setUsername(request.name());</span>
-<span class="nc" id="L50">        profile.setNotificationsEnabled(true);</span>
-<span class="nc" id="L51">        user.setProfile(profile);</span>
-<span class="nc" id="L52">        userRepository.save(user);</span>
-<span class="nc" id="L53">        return ResponseEntity.status(HttpStatus.CREATED).build();</span>
+<span class="fc" id="L47">        User user = new User(request.name(), request.email(), passwordEncoder.encode(request.password()), &quot;USER&quot;);</span>
+<span class="fc" id="L48">        Profile profile = new Profile(user);</span>
+<span class="fc" id="L49">        profile.setUsername(request.name());</span>
+<span class="fc" id="L50">        profile.setNotificationsEnabled(true);</span>
+<span class="fc" id="L51">        user.setProfile(profile);</span>
+<span class="fc" id="L52">        userRepository.save(user);</span>
+<span class="fc" id="L53">        return ResponseEntity.status(HttpStatus.CREATED).build();</span>
     }
 
     @PostMapping(&quot;/login&quot;)
     public AuthResponse login(@Valid @RequestBody AuthRequest request) {
-<span class="nc" id="L58">        Authentication authentication = authenticationManager.authenticate(</span>
-<span class="nc" id="L59">                new UsernamePasswordAuthenticationToken(request.email(), request.password()));</span>
-<span class="nc" id="L60">        return new AuthResponse(jwtService.generateToken(authentication), &quot;Bearer&quot;);</span>
+<span class="fc" id="L58">        Authentication authentication = authenticationManager.authenticate(</span>
+<span class="fc" id="L59">                new UsernamePasswordAuthenticationToken(request.email(), request.password()));</span>
+<span class="fc" id="L60">        return new AuthResponse(jwtService.generateToken(authentication), &quot;Bearer&quot;);</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

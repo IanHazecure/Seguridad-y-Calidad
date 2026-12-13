@@ -41,158 +41,155 @@ public class Event {
     @JoinColumn(name = &quot;created_by&quot;)
     private User createdBy;
 
-    @ManyToMany
+<span class="fc" id="L44">    @ManyToMany</span>
     @JoinTable(
             name = &quot;event_games&quot;,
             joinColumns = @JoinColumn(name = &quot;event_id&quot;),
             inverseJoinColumns = @JoinColumn(name = &quot;game_id&quot;)
     )
-<span class="nc" id="L50">    private Set&lt;Game&gt; games = new HashSet&lt;&gt;();</span>
+    private Set&lt;Game&gt; games = new HashSet&lt;&gt;();
 
-<span class="nc" id="L52">    public Event() {</span>
-<span class="nc" id="L53">    }</span>
+<span class="fc" id="L52">    public Event() {</span>
+<span class="fc" id="L53">    }</span>
 
-<span class="nc" id="L55">    public Event(String title, String description, LocalDateTime startDate, LocalDateTime endDate,</span>
-                 String location, String address, String category) {
-<span class="nc" id="L57">        this.title = title;</span>
-<span class="nc" id="L58">        this.description = description;</span>
-<span class="nc" id="L59">        this.startDate = startDate;</span>
-<span class="nc" id="L60">        this.endDate = endDate;</span>
-<span class="nc" id="L61">        this.location = location;</span>
-<span class="nc" id="L62">        this.address = address;</span>
-<span class="nc" id="L63">        this.category = category;</span>
-<span class="nc" id="L64">    }</span>
+    public Event(String title, String description, LocalDateTime startDate, LocalDateTime endDate,
+<span class="fc" id="L56">                 String location, String address, String category) {</span>
+<span class="fc" id="L57">        this.title = title;</span>
+<span class="fc" id="L58">        this.description = description;</span>
+<span class="fc" id="L59">        this.startDate = startDate;</span>
+<span class="fc" id="L60">        this.endDate = endDate;</span>
+<span class="fc" id="L61">        this.location = location;</span>
+<span class="fc" id="L62">        this.address = address;</span>
+<span class="fc" id="L63">        this.category = category;</span>
+<span class="fc" id="L64">    }</span>
 
     public Long getId() {
-<span class="nc" id="L67">        return id;</span>
+<span class="fc" id="L67">        return id;</span>
     }
 
     public String getTitle() {
-<span class="nc" id="L71">        return title;</span>
+<span class="fc" id="L71">        return title;</span>
     }
 
     public void setTitle(String title) {
-<span class="nc" id="L75">        this.title = title;</span>
-<span class="nc" id="L76">    }</span>
+<span class="fc" id="L75">        this.title = title;</span>
+<span class="fc" id="L76">    }</span>
 
     public String getDescription() {
-<span class="nc" id="L79">        return description;</span>
+<span class="fc" id="L79">        return description;</span>
     }
 
     public void setDescription(String description) {
-<span class="nc" id="L83">        this.description = description;</span>
-<span class="nc" id="L84">    }</span>
+<span class="fc" id="L83">        this.description = description;</span>
+<span class="fc" id="L84">    }</span>
 
     public LocalDateTime getStartDate() {
-<span class="nc" id="L87">        return startDate;</span>
+<span class="fc" id="L87">        return startDate;</span>
     }
-//fecha 1
     public void setStartDate(LocalDateTime startDate) {
-<span class="nc" id="L91">        this.startDate = startDate;</span>
-<span class="nc" id="L92">    }</span>
+<span class="fc" id="L90">        this.startDate = startDate;</span>
+<span class="fc" id="L91">    }</span>
 
     public LocalDateTime getEndDate() {
-<span class="nc" id="L95">        return endDate;</span>
+<span class="fc" id="L94">        return endDate;</span>
     }
-//fecha2
     public void setEndDate(LocalDateTime endDate) {
-<span class="nc" id="L99">        this.endDate = endDate;</span>
-<span class="nc" id="L100">    }</span>
+<span class="fc" id="L97">        this.endDate = endDate;</span>
+<span class="fc" id="L98">    }</span>
 
     public String getLocation() {
-<span class="nc" id="L103">        return location;</span>
+<span class="fc" id="L101">        return location;</span>
     }
 
     public void setLocation(String location) {
-<span class="nc" id="L107">        this.location = location;</span>
-<span class="nc" id="L108">    }</span>
+<span class="fc" id="L105">        this.location = location;</span>
+<span class="fc" id="L106">    }</span>
 
     public String getAddress() {
-<span class="nc" id="L111">        return address;</span>
+<span class="fc" id="L109">        return address;</span>
     }
 
     public void setAddress(String address) {
-<span class="nc" id="L115">        this.address = address;</span>
-<span class="nc" id="L116">    }</span>
+<span class="fc" id="L113">        this.address = address;</span>
+<span class="fc" id="L114">    }</span>
 
     public String getCategory() {
-<span class="nc" id="L119">        return category;</span>
+<span class="fc" id="L117">        return category;</span>
     }
 
     public void setCategory(String category) {
-<span class="nc" id="L123">        this.category = category;</span>
-<span class="nc" id="L124">    }</span>
+<span class="fc" id="L121">        this.category = category;</span>
+<span class="fc" id="L122">    }</span>
 
     public boolean isFeatured() {
-<span class="nc" id="L127">        return featured;</span>
+<span class="fc" id="L125">        return featured;</span>
     }
 
     public void setFeatured(boolean featured) {
-<span class="nc" id="L131">        this.featured = featured;</span>
-<span class="nc" id="L132">    }</span>
-//// estacionamiento?
+<span class="fc" id="L129">        this.featured = featured;</span>
+<span class="fc" id="L130">    }</span>
     public boolean isParkingAvailable() {
-<span class="nc" id="L135">        return parkingAvailable;</span>
+<span class="fc" id="L132">        return parkingAvailable;</span>
     }
-/////////////////////////////
+
     public void setParkingAvailable(boolean parkingAvailable) {
-<span class="nc" id="L139">        this.parkingAvailable = parkingAvailable;</span>
-<span class="nc" id="L140">    }</span>
-//////////////////////////
+<span class="fc" id="L136">        this.parkingAvailable = parkingAvailable;</span>
+<span class="fc" id="L137">    }</span>
+
     public boolean isPublicTransportAvailable() {
-<span class="nc" id="L143">        return publicTransportAvailable;</span>
+<span class="fc" id="L140">        return publicTransportAvailable;</span>
     }
 
     public void setPublicTransportAvailable(boolean publicTransportAvailable) {
-<span class="nc" id="L147">        this.publicTransportAvailable = publicTransportAvailable;</span>
-<span class="nc" id="L148">    }</span>
+<span class="fc" id="L144">        this.publicTransportAvailable = publicTransportAvailable;</span>
+<span class="fc" id="L145">    }</span>
 
     public boolean isFoodServiceAvailable() {
-<span class="nc" id="L151">        return foodServiceAvailable;</span>
+<span class="fc" id="L148">        return foodServiceAvailable;</span>
     }
 
     public void setFoodServiceAvailable(boolean foodServiceAvailable) {
-<span class="nc" id="L155">        this.foodServiceAvailable = foodServiceAvailable;</span>
-<span class="nc" id="L156">    }</span>
+<span class="fc" id="L152">        this.foodServiceAvailable = foodServiceAvailable;</span>
+<span class="fc" id="L153">    }</span>
 
     public boolean isAccommodationAvailable() {
-<span class="nc" id="L159">        return accommodationAvailable;</span>
+<span class="fc" id="L156">        return accommodationAvailable;</span>
     }
 
     public void setAccommodationAvailable(boolean accommodationAvailable) {
-<span class="nc" id="L163">        this.accommodationAvailable = accommodationAvailable;</span>
-<span class="nc" id="L164">    }</span>
+<span class="fc" id="L160">        this.accommodationAvailable = accommodationAvailable;</span>
+<span class="fc" id="L161">    }</span>
 
     public String getOrganizer() {
-<span class="nc" id="L167">        return organizer;</span>
+<span class="fc" id="L164">        return organizer;</span>
     }
 
     public void setOrganizer(String organizer) {
-<span class="nc" id="L171">        this.organizer = organizer;</span>
-<span class="nc" id="L172">    }</span>
+<span class="fc" id="L168">        this.organizer = organizer;</span>
+<span class="fc" id="L169">    }</span>
 
     public String getMainSpeakers() {
-<span class="nc" id="L175">        return mainSpeakers;</span>
+<span class="fc" id="L172">        return mainSpeakers;</span>
     }
 
     public void setMainSpeakers(String mainSpeakers) {
-<span class="nc" id="L179">        this.mainSpeakers = mainSpeakers;</span>
-<span class="nc" id="L180">    }</span>
+<span class="fc" id="L176">        this.mainSpeakers = mainSpeakers;</span>
+<span class="fc" id="L177">    }</span>
 
     public User getCreatedBy() {
-<span class="nc" id="L183">        return createdBy;</span>
+<span class="fc" id="L180">        return createdBy;</span>
     }
 
     public void setCreatedBy(User createdBy) {
-<span class="nc" id="L187">        this.createdBy = createdBy;</span>
-<span class="nc" id="L188">    }</span>
+<span class="fc" id="L184">        this.createdBy = createdBy;</span>
+<span class="fc" id="L185">    }</span>
 
     public Set&lt;Game&gt; getGames() {
-<span class="nc" id="L191">        return games;</span>
+<span class="fc" id="L188">        return games;</span>
     }
 
     public void setGames(Set&lt;Game&gt; games) {
-<span class="nc" id="L195">        this.games = games;</span>
-<span class="nc" id="L196">    }</span>
+<span class="fc" id="L192">        this.games = games;</span>
+<span class="fc" id="L193">    }</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

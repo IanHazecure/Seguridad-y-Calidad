@@ -1,1 +1,14 @@
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\config\DataInitializerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\config\SecurityConfigTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\ApiExceptionHandlerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\AuthApiControllerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\EventApiControllerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\EventControllerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\PageControllerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\controller\ProfileControllerTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\dto\DtosTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\GamerEventsApplicationMainTest.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\GamerEventsApplicationTests.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\model\ModelsTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\security\JwtAuthenticationFilterTest.java
+C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\test\java\com\gamerevents\security\JwtServiceTest.java

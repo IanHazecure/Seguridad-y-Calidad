@@ -18,7 +18,6 @@ C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamereven
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\model\User.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\repository\EventRepository.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\repository\GameRepository.java
-C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\repository\ProfileRepository.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\repository\UserRepository.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\security\JwtAuthenticationFilter.java
 C:\Users\Felipe\Documents\GitHub\Seguridad y Calidad\src\main\java\com\gamerevents\security\JwtService.java
