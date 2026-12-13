@@ -58,6 +58,14 @@ class JwtServiceTest {
     }
 
     @Test
+    void tokenWithoutSubjectIsInvalid() {
+        JwtService service = new JwtService(SECRET, 60_000);
+        String token = service.generateToken(authentication(null));
+        assertThat(service.extractUsername(token)).isNull();
+        assertThat(service.isTokenValid(token)).isFalse();
+    }
+
+    @Test
     void tamperedTokenIsInvalid() {
         JwtService service = new JwtService(SECRET, 60_000);
         String token = service.generateToken(authentication("u@test.com"));
