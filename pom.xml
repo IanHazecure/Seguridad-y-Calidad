@@ -18,8 +18,8 @@
 
     <properties>
         <java.version>17</java.version>
-        <log4j2.version>2.24.3</log4j2.version>
-        <tomcat.version>10.1.47</tomcat.version>
+        <log4j2.version>2.26.1</log4j2.version>
+        <tomcat.version>10.1.63</tomcat.version>
         <thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
         <jjwt.version>0.13.0</jjwt.version>
         <mysql.version>9.4.0</mysql.version>
