@@ -62,10 +62,10 @@ public class SecurityConfig {
         return http.build();
     }
 
-        @Bean
-        AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
-                return configuration.getAuthenticationManager();
-        }
+    @Bean
+    AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
 
     @Bean
     UserDetailsService userDetailsService(UserRepository userRepository) {

@@ -86,7 +86,6 @@ public class Event {
     public LocalDateTime getStartDate() {
         return startDate;
     }
-//fecha 1
     public void setStartDate(LocalDateTime startDate) {
         this.startDate = startDate;
     }
@@ -94,7 +93,6 @@ public class Event {
     public LocalDateTime getEndDate() {
         return endDate;
     }
-//fecha2
     public void setEndDate(LocalDateTime endDate) {
         this.endDate = endDate;
     }
@@ -130,15 +128,14 @@ public class Event {
     public void setFeatured(boolean featured) {
         this.featured = featured;
     }
-//// estacionamiento?
     public boolean isParkingAvailable() {
         return parkingAvailable;
     }
-/////////////////////////////
+
     public void setParkingAvailable(boolean parkingAvailable) {
         this.parkingAvailable = parkingAvailable;
     }
-//////////////////////////
+
     public boolean isPublicTransportAvailable() {
         return publicTransportAvailable;
     }

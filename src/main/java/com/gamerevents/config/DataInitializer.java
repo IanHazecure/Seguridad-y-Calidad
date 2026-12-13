@@ -10,7 +10,7 @@ import com.gamerevents.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDateTime;
 
@@ -20,10 +20,9 @@ public class DataInitializer {
     @Bean
     CommandLineRunner initializeData(UserRepository userRepository,
                                      GameRepository gameRepository,
-                                     EventRepository eventRepository) {
+                                     EventRepository eventRepository,
+                                     PasswordEncoder passwordEncoder) {
         return args -> {
-            BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-
             User firstUser = createUser(userRepository, passwordEncoder,
                     "Chape", "test1@game.com", "gamer123", "USER");
             User secondUser = createUser(userRepository, passwordEncoder,
@@ -63,7 +62,7 @@ public class DataInitializer {
     }
 
     private User createUser(UserRepository userRepository,
-                            BCryptPasswordEncoder passwordEncoder,
+                            PasswordEncoder passwordEncoder,
                             String name,
                             String email,
                             String password,

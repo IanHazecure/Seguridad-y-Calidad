@@ -52,21 +52,21 @@ public class EventApiController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-            @PostMapping
-            public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request,
-                                     @AuthenticationPrincipal UserDetails userDetails) {
-            User user = userRepository.findByEmail(userDetails.getUsername())
+    @PostMapping
+    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request,
+                             @AuthenticationPrincipal UserDetails userDetails) {
+        User user = userRepository.findByEmail(userDetails.getUsername())
                 .orElseThrow(() -> new IllegalStateException("Authenticated user was not found"));
-            Game game = gameRepository.findByName(request.gameName())
+        Game game = gameRepository.findByName(request.gameName())
                 .orElseGet(() -> gameRepository.save(new Game(request.gameName(), request.platform())));
-            Event event = new Event(request.title(), request.description(), request.startDate(), request.endDate(),
+        Event event = new Event(request.title(), request.description(), request.startDate(), request.endDate(),
                 request.location(), request.address(), request.category());
-            event.setOrganizer(request.organizer());
-            event.setCreatedBy(user);
-            event.getGames().add(game);
-            Event savedEvent = eventRepository.save(event);
-            return ResponseEntity.ok(toResponse(savedEvent));
-            }
+        event.setOrganizer(request.organizer());
+        event.setCreatedBy(user);
+        event.getGames().add(game);
+        Event savedEvent = eventRepository.save(event);
+        return ResponseEntity.ok(toResponse(savedEvent));
+    }
 
     private EventResponse toResponse(Event event) {
         return new EventResponse(
