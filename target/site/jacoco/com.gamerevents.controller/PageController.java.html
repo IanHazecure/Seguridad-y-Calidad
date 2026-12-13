@@ -19,9 +19,9 @@ public class PageController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public PageController(EventRepository eventRepository,
+<span class="fc" id="L22">    public PageController(EventRepository eventRepository,</span>
                           UserRepository userRepository,
-<span class="fc" id="L24">                          PasswordEncoder passwordEncoder) {</span>
+                          PasswordEncoder passwordEncoder) {
 <span class="fc" id="L25">        this.eventRepository = eventRepository;</span>
 <span class="fc" id="L26">        this.userRepository = userRepository;</span>
 <span class="fc" id="L27">        this.passwordEncoder = passwordEncoder;</span>
@@ -50,7 +50,7 @@ public class PageController {
                                @RequestParam String password,
                                RedirectAttributes redirectAttributes) {
 <span class="fc bfc" id="L52" title="All 2 branches covered.">        if (userRepository.existsByEmail(email)) {</span>
-<span class="fc" id="L53">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Email is already registered.&quot;);</span>
+<span class="fc" id="L53">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Este correo electrónico ya está registrado.&quot;);</span>
 <span class="fc" id="L54">            return &quot;redirect:/register&quot;;</span>
         }
 
@@ -61,7 +61,7 @@ public class PageController {
 <span class="fc" id="L61">        user.setProfile(profile);</span>
 <span class="fc" id="L62">        userRepository.save(user);</span>
 
-<span class="fc" id="L64">        redirectAttributes.addFlashAttribute(&quot;registered&quot;, &quot;Registration completed. You can now log in.&quot;);</span>
+<span class="fc" id="L64">        redirectAttributes.addFlashAttribute(&quot;registered&quot;, &quot;Registro completado. Ya puedes iniciar sesión.&quot;);</span>
 <span class="fc" id="L65">        return &quot;redirect:/login&quot;;</span>
     }
 }

@@ -81,7 +81,7 @@ class ProfileControllerTest {
                 "https://example.com/a.png", "Melee", true, redirectAttributes);
 
         assertThat(view).isEqualTo("redirect:/profile");
-        verify(redirectAttributes).addFlashAttribute("updated", "Profile updated successfully.");
+        verify(redirectAttributes).addFlashAttribute("updated", "Perfil actualizado correctamente.");
         assertThat(profile.getUsername()).isEqualTo("player1");
         assertThat(profile.getAvatarUrl()).isEqualTo("https://example.com/a.png");
         assertThat(profile.getFavoriteGames()).isEqualTo("Melee");

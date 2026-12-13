@@ -18,8 +18,8 @@ public class JwtService {
     private final SecretKey signingKey;
     private final long expirationMs;
 
-    public JwtService(@Value(&quot;${jwt.secret}&quot;) String secret,
-<span class="fc" id="L22">                      @Value(&quot;${jwt.expiration-ms}&quot;) long expirationMs) {</span>
+<span class="fc" id="L21">    public JwtService(@Value(&quot;${jwt.secret}&quot;) String secret,</span>
+                      @Value(&quot;${jwt.expiration-ms}&quot;) long expirationMs) {
 <span class="fc" id="L23">        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));</span>
 <span class="fc" id="L24">        this.expirationMs = expirationMs;</span>
 <span class="fc" id="L25">    }</span>

@@ -71,7 +71,7 @@ class PageControllerTest {
         String view = controller.registerUser("Name", "u@test.com", "secret", redirectAttributes);
 
         assertThat(view).isEqualTo("redirect:/login");
-        verify(redirectAttributes).addFlashAttribute("registered", "Registration completed. You can now log in.");
+        verify(redirectAttributes).addFlashAttribute("registered", "Registro completado. Ya puedes iniciar sesión.");
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(userRepository).save(captor.capture());
         assertThat(captor.getValue().getPassword()).isEqualTo("encoded");
@@ -85,7 +85,7 @@ class PageControllerTest {
         when(userRepository.existsByEmail("u@test.com")).thenReturn(true);
         String view = controller.registerUser("Name", "u@test.com", "secret", redirectAttributes);
         assertThat(view).isEqualTo("redirect:/register");
-        verify(redirectAttributes).addFlashAttribute("error", "Email is already registered.");
+        verify(redirectAttributes).addFlashAttribute("error", "Este correo electrónico ya está registrado.");
         verify(userRepository, never()).save(any());
     }
 }

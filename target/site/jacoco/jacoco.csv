@@ -1,7 +1,7 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
 gamer-events,com.gamerevents,GamerEventsApplication,0,8,0,0,0,3,0,2,0,2
 gamer-events,com.gamerevents.controller,ApiExceptionHandler,0,10,0,0,0,3,0,2,0,2
-gamer-events,com.gamerevents.controller,EventController,0,432,0,36,0,87,0,37,0,19
+gamer-events,com.gamerevents.controller,EventController,0,438,0,36,0,89,0,37,0,19
 gamer-events,com.gamerevents.controller,ProfileController,0,78,0,2,0,21,0,6,0,5
 gamer-events,com.gamerevents.controller,AuthApiController,0,83,0,2,0,18,0,4,0,3
 gamer-events,com.gamerevents.controller,PageController,0,81,0,2,0,21,0,6,0,5
@@ -11,7 +11,7 @@ gamer-events,com.gamerevents.dto,EventRequest,0,33,0,0,0,1,0,1,0,1
 gamer-events,com.gamerevents.dto,RegisterRequest,0,12,0,0,0,1,0,1,0,1
 gamer-events,com.gamerevents.dto,AuthResponse,0,9,0,0,0,1,0,1,0,1
 gamer-events,com.gamerevents.dto,AuthRequest,0,9,0,0,0,1,0,1,0,1
-gamer-events,com.gamerevents.config,DataInitializer,0,188,0,2,0,35,0,9,0,8
+gamer-events,com.gamerevents.config,DataInitializer,0,188,0,2,0,45,0,9,0,8
 gamer-events,com.gamerevents.config,SecurityConfig,0,180,0,0,0,37,0,16,0,16
 gamer-events,com.gamerevents.security,JwtService,0,67,0,2,0,21,0,6,0,5
 gamer-events,com.gamerevents.security,JwtAuthenticationFilter,0,69,0,8,0,18,0,6,0,2

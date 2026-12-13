@@ -57,11 +57,11 @@ public class EventController {
                               Model model,
                               RedirectAttributes redirectAttributes) {
 <span class="fc bfc" id="L59" title="All 2 branches covered.">        if (!isAdmin(userDetails)) {</span>
-<span class="fc" id="L60">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Only administrators can create events.&quot;);</span>
+<span class="fc" id="L60">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Solo los administradores pueden crear eventos.&quot;);</span>
 <span class="fc" id="L61">            return &quot;redirect:/events&quot;;</span>
         }
 <span class="fc" id="L63">        model.addAttribute(&quot;event&quot;, new Event());</span>
-<span class="fc" id="L64">        model.addAttribute(&quot;formTitle&quot;, &quot;Create event&quot;);</span>
+<span class="fc" id="L64">        model.addAttribute(&quot;formTitle&quot;, &quot;Crear evento&quot;);</span>
 <span class="fc" id="L65">        model.addAttribute(&quot;formAction&quot;, &quot;/events/create&quot;);</span>
 <span class="fc" id="L66">        return &quot;event-form&quot;;</span>
     }
@@ -83,11 +83,11 @@ public class EventController {
                               @RequestParam(defaultValue = &quot;false&quot;) boolean publicTransportAvailable,
                               RedirectAttributes redirectAttributes) {
 <span class="fc bfc" id="L85" title="All 2 branches covered.">        if (!isAdmin(userDetails)) {</span>
-<span class="fc" id="L86">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Only administrators can create events.&quot;);</span>
+<span class="fc" id="L86">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Solo los administradores pueden crear eventos.&quot;);</span>
 <span class="fc" id="L87">            return &quot;redirect:/events&quot;;</span>
         }
 <span class="fc bfc" id="L89" title="All 2 branches covered.">        if (!endDate.isAfter(startDate)) {</span>
-<span class="fc" id="L90">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;End date must be after start date.&quot;);</span>
+<span class="fc" id="L90">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;La fecha de término debe ser posterior a la fecha de inicio.&quot;);</span>
 <span class="fc" id="L91">            return &quot;redirect:/events/create&quot;;</span>
         }
 
@@ -103,18 +103,21 @@ public class EventController {
                             @AuthenticationPrincipal UserDetails userDetails,
                             Model model,
                             RedirectAttributes redirectAttributes) {
-<span class="fc" id="L106">        return eventRepository.findById(id)</span>
+<span class="fc" id="L106">        return eventRepository.findDetailedById(id)</span>
 <span class="fc" id="L107">                .map(event -&gt; {</span>
 <span class="fc bfc" id="L108" title="All 2 branches covered.">                    if (!canManage(event, userDetails)) {</span>
-<span class="fc" id="L109">                        redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;You cannot edit this event.&quot;);</span>
+<span class="fc" id="L109">                        redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;No tienes permiso para editar este evento.&quot;);</span>
 <span class="fc" id="L110">                        return &quot;redirect:/events&quot;;</span>
                     }
 <span class="fc" id="L112">                    model.addAttribute(&quot;event&quot;, event);</span>
-<span class="fc" id="L113">                    model.addAttribute(&quot;formTitle&quot;, &quot;Edit event&quot;);</span>
+<span class="fc" id="L113">                    model.addAttribute(&quot;formTitle&quot;, &quot;Editar evento&quot;);</span>
 <span class="fc" id="L114">                    model.addAttribute(&quot;formAction&quot;, &quot;/events/&quot; + id + &quot;/edit&quot;);</span>
 <span class="fc" id="L115">                    return &quot;event-form&quot;;</span>
                 })
-<span class="fc" id="L117">                .orElseGet(() -&gt; &quot;redirect:/events&quot;);</span>
+<span class="fc" id="L117">                .orElseGet(() -&gt; {</span>
+<span class="fc" id="L118">                    redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;No se encontró el evento.&quot;);</span>
+<span class="fc" id="L119">                    return &quot;redirect:/events&quot;;</span>
+                });
     }
 
     @PostMapping(&quot;/events/{id}/edit&quot;)
@@ -134,44 +137,44 @@ public class EventController {
                               @RequestParam(defaultValue = &quot;false&quot;) boolean parkingAvailable,
                               @RequestParam(defaultValue = &quot;false&quot;) boolean publicTransportAvailable,
                               RedirectAttributes redirectAttributes) {
-<span class="fc" id="L137">        Event event = eventRepository.findById(id).orElse(null);</span>
-<span class="fc bfc" id="L138" title="All 4 branches covered.">        if (event == null || !canManage(event, userDetails)) {</span>
-<span class="fc" id="L139">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;You cannot edit this event.&quot;);</span>
-<span class="fc" id="L140">            return &quot;redirect:/events&quot;;</span>
+<span class="fc" id="L140">        Event event = eventRepository.findDetailedById(id).orElse(null);</span>
+<span class="fc bfc" id="L141" title="All 4 branches covered.">        if (event == null || !canManage(event, userDetails)) {</span>
+<span class="fc" id="L142">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;No tienes permiso para editar este evento.&quot;);</span>
+<span class="fc" id="L143">            return &quot;redirect:/events&quot;;</span>
         }
-<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (!endDate.isAfter(startDate)) {</span>
-<span class="fc" id="L143">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;End date must be after start date.&quot;);</span>
-<span class="fc" id="L144">            return &quot;redirect:/events/&quot; + id + &quot;/edit&quot;;</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (!endDate.isAfter(startDate)) {</span>
+<span class="fc" id="L146">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;La fecha de término debe ser posterior a la fecha de inicio.&quot;);</span>
+<span class="fc" id="L147">            return &quot;redirect:/events/&quot; + id + &quot;/edit&quot;;</span>
         }
 
-<span class="fc" id="L147">        Game game = findOrCreateGame(gameName, platform);</span>
-<span class="fc" id="L148">        event.setTitle(title);</span>
-<span class="fc" id="L149">        event.setDescription(description);</span>
-<span class="fc" id="L150">        event.setStartDate(startDate);</span>
-<span class="fc" id="L151">        event.setEndDate(endDate);</span>
-<span class="fc" id="L152">        event.setLocation(location);</span>
-<span class="fc" id="L153">        event.setAddress(address);</span>
-<span class="fc" id="L154">        event.setCategory(category);</span>
-<span class="fc" id="L155">        event.setOrganizer(organizer);</span>
-<span class="fc" id="L156">        event.setFeatured(featured);</span>
-<span class="fc" id="L157">        event.setParkingAvailable(parkingAvailable);</span>
-<span class="fc" id="L158">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
-<span class="fc" id="L159">        event.getGames().clear();</span>
-<span class="fc" id="L160">        event.getGames().add(game);</span>
-<span class="fc" id="L161">        eventRepository.save(event);</span>
-<span class="fc" id="L162">        return &quot;redirect:/events/&quot; + id;</span>
+<span class="fc" id="L150">        Game game = findOrCreateGame(gameName, platform);</span>
+<span class="fc" id="L151">        event.setTitle(title);</span>
+<span class="fc" id="L152">        event.setDescription(description);</span>
+<span class="fc" id="L153">        event.setStartDate(startDate);</span>
+<span class="fc" id="L154">        event.setEndDate(endDate);</span>
+<span class="fc" id="L155">        event.setLocation(location);</span>
+<span class="fc" id="L156">        event.setAddress(address);</span>
+<span class="fc" id="L157">        event.setCategory(category);</span>
+<span class="fc" id="L158">        event.setOrganizer(organizer);</span>
+<span class="fc" id="L159">        event.setFeatured(featured);</span>
+<span class="fc" id="L160">        event.setParkingAvailable(parkingAvailable);</span>
+<span class="fc" id="L161">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
+<span class="fc" id="L162">        event.getGames().clear();</span>
+<span class="fc" id="L163">        event.getGames().add(game);</span>
+<span class="fc" id="L164">        eventRepository.save(event);</span>
+<span class="fc" id="L165">        return &quot;redirect:/events/&quot; + id;</span>
     }
 
     @GetMapping(&quot;/events/{id}&quot;)
     public String eventDetails(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
-<span class="fc" id="L167">        return eventRepository.findDetailedById(id)</span>
-<span class="fc" id="L168">                .map(event -&gt; {</span>
-<span class="fc" id="L169">                    model.addAttribute(&quot;event&quot;, event);</span>
-<span class="fc" id="L170">                    return &quot;event-details&quot;;</span>
+<span class="fc" id="L170">        return eventRepository.findDetailedById(id)</span>
+<span class="fc" id="L171">                .map(event -&gt; {</span>
+<span class="fc" id="L172">                    model.addAttribute(&quot;event&quot;, event);</span>
+<span class="fc" id="L173">                    return &quot;event-details&quot;;</span>
                 })
-<span class="fc" id="L172">                .orElseGet(() -&gt; {</span>
-<span class="fc" id="L173">                    redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Event not found.&quot;);</span>
-<span class="fc" id="L174">                    return &quot;redirect:/events&quot;;</span>
+<span class="fc" id="L175">                .orElseGet(() -&gt; {</span>
+<span class="fc" id="L176">                    redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;No se encontró el evento.&quot;);</span>
+<span class="fc" id="L177">                    return &quot;redirect:/events&quot;;</span>
                 });
     }
 
@@ -189,34 +192,34 @@ public class EventController {
                              boolean parkingAvailable,
                              boolean publicTransportAvailable,
                              User user) {
-<span class="fc" id="L192">        Event event = new Event(title, description, startDate, endDate, location, address, category);</span>
-<span class="fc" id="L193">        event.setOrganizer(organizer);</span>
-<span class="fc" id="L194">        event.setFeatured(featured);</span>
-<span class="fc" id="L195">        event.setParkingAvailable(parkingAvailable);</span>
-<span class="fc" id="L196">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
-<span class="fc" id="L197">        event.setCreatedBy(user);</span>
-<span class="fc" id="L198">        event.getGames().add(findOrCreateGame(gameName, platform));</span>
-<span class="fc" id="L199">        return event;</span>
+<span class="fc" id="L195">        Event event = new Event(title, description, startDate, endDate, location, address, category);</span>
+<span class="fc" id="L196">        event.setOrganizer(organizer);</span>
+<span class="fc" id="L197">        event.setFeatured(featured);</span>
+<span class="fc" id="L198">        event.setParkingAvailable(parkingAvailable);</span>
+<span class="fc" id="L199">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
+<span class="fc" id="L200">        event.setCreatedBy(user);</span>
+<span class="fc" id="L201">        event.getGames().add(findOrCreateGame(gameName, platform));</span>
+<span class="fc" id="L202">        return event;</span>
     }
 
     private Game findOrCreateGame(String name, String platform) {
-<span class="fc" id="L203">        return gameRepository.findByName(name)</span>
-<span class="fc" id="L204">                .orElseGet(() -&gt; gameRepository.save(new Game(name, platform)));</span>
+<span class="fc" id="L206">        return gameRepository.findByName(name)</span>
+<span class="fc" id="L207">                .orElseGet(() -&gt; gameRepository.save(new Game(name, platform)));</span>
     }
 
     private User findUser(UserDetails userDetails) {
-<span class="fc" id="L208">        return userRepository.findByEmail(userDetails.getUsername())</span>
-<span class="fc" id="L209">                .orElseThrow(() -&gt; new IllegalStateException(&quot;Authenticated user was not found&quot;));</span>
+<span class="fc" id="L211">        return userRepository.findByEmail(userDetails.getUsername())</span>
+<span class="fc" id="L212">                .orElseThrow(() -&gt; new IllegalStateException(&quot;Authenticated user was not found&quot;));</span>
     }
 
     private boolean isAdmin(UserDetails userDetails) {
-<span class="fc bfc" id="L213" title="All 2 branches covered.">        return userDetails != null &amp;&amp; userDetails.getAuthorities().stream()</span>
-<span class="fc bfc" id="L214" title="All 2 branches covered.">                .anyMatch(authority -&gt; &quot;ROLE_ADMIN&quot;.equals(authority.getAuthority()));</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">        return userDetails != null &amp;&amp; userDetails.getAuthorities().stream()</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">                .anyMatch(authority -&gt; &quot;ROLE_ADMIN&quot;.equals(authority.getAuthority()));</span>
     }
 
     private boolean canManage(Event event, UserDetails userDetails) {
-<span class="fc bfc" id="L218" title="All 4 branches covered.">        return isAdmin(userDetails) || (event.getCreatedBy() != null</span>
-<span class="fc bfc" id="L219" title="All 2 branches covered.">                &amp;&amp; event.getCreatedBy().getEmail().equals(userDetails.getUsername()));</span>
+<span class="fc bfc" id="L221" title="All 4 branches covered.">        return isAdmin(userDetails) || (event.getCreatedBy() != null</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">                &amp;&amp; event.getCreatedBy().getEmail().equals(userDetails.getUsername()));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

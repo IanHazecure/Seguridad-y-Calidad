@@ -20,8 +20,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
 
-    public JwtAuthenticationFilter(JwtService jwtService,
-<span class="fc" id="L24">                                   UserDetailsService userDetailsService) {</span>
+<span class="fc" id="L23">    public JwtAuthenticationFilter(JwtService jwtService,</span>
+                                   UserDetailsService userDetailsService) {
 <span class="fc" id="L25">        this.jwtService = jwtService;</span>
 <span class="fc" id="L26">        this.userDetailsService = userDetailsService;</span>
 <span class="fc" id="L27">    }</span>

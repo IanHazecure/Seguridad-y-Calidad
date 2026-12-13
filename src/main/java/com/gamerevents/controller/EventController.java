@@ -115,7 +115,7 @@ public class EventController {
                     return "event-form";
                 })
                 .orElseGet(() -> {
-                    redirectAttributes.addFlashAttribute("error", "Event not found.");
+                    redirectAttributes.addFlashAttribute("error", "No se encontró el evento.");
                     return "redirect:/events";
                 });
     }

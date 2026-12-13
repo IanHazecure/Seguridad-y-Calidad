@@ -24,11 +24,11 @@ import java.time.LocalDateTime;
                                      PasswordEncoder passwordEncoder) {
 <span class="fc" id="L25">        return args -&gt; {</span>
 <span class="fc" id="L26">            User firstUser = createUser(userRepository, passwordEncoder,</span>
-                    &quot;Chape&quot;, &quot;test1@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);
+<span class="fc" id="L27">                    &quot;Chape&quot;, &quot;test1@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);</span>
 <span class="fc" id="L28">            User secondUser = createUser(userRepository, passwordEncoder,</span>
-                    &quot;fakeperson&quot;, &quot;test2@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);
+<span class="fc" id="L29">                    &quot;fakeperson&quot;, &quot;test2@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);</span>
 <span class="fc" id="L30">            User thirdUser = createUser(userRepository, passwordEncoder,</span>
-                    &quot;fuckleffen&quot;, &quot;test3@game.com&quot;, &quot;gamer123&quot;, &quot;ADMIN&quot;);
+<span class="fc" id="L31">                    &quot;fuckleffen&quot;, &quot;test3@game.com&quot;, &quot;gamer123&quot;, &quot;ADMIN&quot;);</span>
 
 <span class="fc" id="L33">            createProfile(userRepository, firstUser, &quot;Chape&quot;, &quot;Super Smash Bros. Melee&quot;, true);</span>
 <span class="fc" id="L34">            createProfile(userRepository, secondUser, &quot;fakeperson&quot;, &quot;Street Fighter 6&quot;, true);</span>
@@ -36,18 +36,18 @@ import java.time.LocalDateTime;
 
 <span class="fc" id="L37">            Game melee = gameRepository.findByName(&quot;Super Smash Bros. Melee&quot;)</span>
 <span class="fc" id="L38">                    .orElseGet(() -&gt; gameRepository.save(</span>
-                            new Game(&quot;Super Smash Bros. Melee&quot;, &quot;Nintendo GameCube&quot;)));
+<span class="fc" id="L39">                            new Game(&quot;Super Smash Bros. Melee&quot;, &quot;Nintendo GameCube&quot;)));</span>
 
 <span class="fc" id="L41">            Event event = eventRepository.findByTitleWithGames(&quot;Zenkoku Taikai 5: Ultimate Chapter&quot;)</span>
 <span class="fc" id="L42">                    .orElseGet(() -&gt; new Event(</span>
-                            &quot;Zenkoku Taikai 5: Ultimate Chapter&quot;,
-                            &quot;Super Smash Bros. Melee tournament.&quot;,
+<span class="fc" id="L43">                            &quot;Zenkoku Taikai 5: Ultimate Chapter&quot;,</span>
+<span class="fc" id="L44">                            &quot;Super Smash Bros. Melee tournament.&quot;,</span>
 <span class="fc" id="L45">                            LocalDateTime.of(2027, 1, 30, 9, 0),</span>
 <span class="fc" id="L46">                            LocalDateTime.of(2027, 1, 31, 18, 0),</span>
-                            &quot;Chile&quot;,
-                            &quot;Av. Pedro de Valdivia 164, Providencia&quot;,
-                            &quot;Tournament&quot;
-                    ));
+<span class="fc" id="L47">                            &quot;Chile&quot;,</span>
+<span class="fc" id="L48">                            &quot;Av. Pedro de Valdivia 164, Providencia&quot;,</span>
+<span class="fc" id="L49">                            &quot;Tournament&quot;</span>
+<span class="fc" id="L50">                    ));</span>
 <span class="fc" id="L51">            event.setFeatured(true);</span>
 <span class="fc" id="L52">            event.setParkingAvailable(true);</span>
 <span class="fc" id="L53">            event.setPublicTransportAvailable(true);</span>
