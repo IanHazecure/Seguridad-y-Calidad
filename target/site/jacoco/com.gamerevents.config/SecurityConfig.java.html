@@ -49,7 +49,7 @@ import org.springframework.http.HttpMethod;
 <span class="fc" id="L49">                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)</span>
 <span class="fc" id="L50">                .headers(headers -&gt; headers</span>
 <span class="fc" id="L51">                        .contentSecurityPolicy(csp -&gt; csp.policyDirectives(</span>
-<span class="fc" id="L52">                                &quot;default-src 'self'; &quot;</span>
+                                &quot;default-src 'self'; &quot;
                                         + &quot;script-src 'self'; &quot;
                                         + &quot;style-src 'self'; &quot;
                                         + &quot;img-src 'self' data:; &quot;
@@ -58,7 +58,7 @@ import org.springframework.http.HttpMethod;
                                         + &quot;base-uri 'self'; &quot;
                                         + &quot;form-action 'self'; &quot;
                                         + &quot;frame-ancestors 'none'&quot;
-<span class="fc" id="L61">                        ))</span>
+                        ))
                 );
 
 <span class="fc" id="L64">        return http.build();</span>

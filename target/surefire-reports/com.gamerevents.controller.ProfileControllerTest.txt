@@ -1,20 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.gamerevents.controller.ProfileControllerTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.029 s <<< FAILURE! -- in com.gamerevents.controller.ProfileControllerTest
-com.gamerevents.controller.ProfileControllerTest.updateProfileWithExistingProfile -- Time elapsed: 0.005 s <<< FAILURE!
-Argument(s) are different! Wanted:
-redirectAttributes.addFlashAttribute(
-    "updated",
-    "Profile updated successfully."
-);
--> at com.gamerevents.controller.ProfileControllerTest.updateProfileWithExistingProfile(ProfileControllerTest.java:84)
-Actual invocations have different arguments at position [1]:
-redirectAttributes.addFlashAttribute(
-    "updated",
-    "Perfil actualizado correctamente."
-);
--> at com.gamerevents.controller.ProfileController.updateProfile(ProfileController.java:53)
-
-	at com.gamerevents.controller.ProfileControllerTest.updateProfileWithExistingProfile(ProfileControllerTest.java:84)
-
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.gamerevents.controller.ProfileControllerTest

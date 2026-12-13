@@ -41,19 +41,19 @@ public class Event {
     @JoinColumn(name = &quot;created_by&quot;)
     private User createdBy;
 
-    @ManyToMany
+<span class="fc" id="L44">    @ManyToMany</span>
     @JoinTable(
             name = &quot;event_games&quot;,
             joinColumns = @JoinColumn(name = &quot;event_id&quot;),
             inverseJoinColumns = @JoinColumn(name = &quot;game_id&quot;)
     )
-<span class="fc" id="L50">    private Set&lt;Game&gt; games = new HashSet&lt;&gt;();</span>
+    private Set&lt;Game&gt; games = new HashSet&lt;&gt;();
 
 <span class="fc" id="L52">    public Event() {</span>
 <span class="fc" id="L53">    }</span>
 
-<span class="fc" id="L55">    public Event(String title, String description, LocalDateTime startDate, LocalDateTime endDate,</span>
-                 String location, String address, String category) {
+    public Event(String title, String description, LocalDateTime startDate, LocalDateTime endDate,
+<span class="fc" id="L56">                 String location, String address, String category) {</span>
 <span class="fc" id="L57">        this.title = title;</span>
 <span class="fc" id="L58">        this.description = description;</span>
 <span class="fc" id="L59">        this.startDate = startDate;</span>

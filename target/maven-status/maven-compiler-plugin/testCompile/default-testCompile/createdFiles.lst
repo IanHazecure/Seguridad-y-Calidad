@@ -1,1 +1,14 @@
+com\gamerevents\config\DataInitializerTest.class
+com\gamerevents\controller\EventControllerTest.class
+com\gamerevents\dto\DtosTest.class
+com\gamerevents\controller\EventApiControllerTest.class
+com\gamerevents\security\JwtServiceTest.class
+com\gamerevents\controller\AuthApiControllerTest.class
+com\gamerevents\model\ModelsTest.class
+com\gamerevents\controller\PageControllerTest.class
+com\gamerevents\controller\ProfileControllerTest.class
 com\gamerevents\GamerEventsApplicationTests.class
+com\gamerevents\security\JwtAuthenticationFilterTest.class
+com\gamerevents\controller\ApiExceptionHandlerTest.class
+com\gamerevents\config\SecurityConfigTest.class
+com\gamerevents\GamerEventsApplicationMainTest.class
