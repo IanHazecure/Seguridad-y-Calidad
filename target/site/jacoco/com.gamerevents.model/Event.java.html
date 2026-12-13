@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Event.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.model</a> &gt; <span class="el_source">Event.java</span></div><h1>Event.java</h1><pre class="source lang-java linenums">package com.gamerevents.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = &quot;events&quot;)
+public class Event {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+    private String description;
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
+    private String location;
+    private String address;
+    private String category;
+    private boolean featured;
+    private boolean parkingAvailable;
+    private boolean publicTransportAvailable;
+    private boolean foodServiceAvailable;
+    private boolean accommodationAvailable;
+    private String organizer;
+    private String mainSpeakers;
+
+    @ManyToOne
+    @JoinColumn(name = &quot;created_by&quot;)
+    private User createdBy;
+
+    @ManyToMany
+    @JoinTable(
+            name = &quot;event_games&quot;,
+            joinColumns = @JoinColumn(name = &quot;event_id&quot;),
+            inverseJoinColumns = @JoinColumn(name = &quot;game_id&quot;)
+    )
+<span class="nc" id="L50">    private Set&lt;Game&gt; games = new HashSet&lt;&gt;();</span>
+
+<span class="nc" id="L52">    public Event() {</span>
+<span class="nc" id="L53">    }</span>
+
+<span class="nc" id="L55">    public Event(String title, String description, LocalDateTime startDate, LocalDateTime endDate,</span>
+                 String location, String address, String category) {
+<span class="nc" id="L57">        this.title = title;</span>
+<span class="nc" id="L58">        this.description = description;</span>
+<span class="nc" id="L59">        this.startDate = startDate;</span>
+<span class="nc" id="L60">        this.endDate = endDate;</span>
+<span class="nc" id="L61">        this.location = location;</span>
+<span class="nc" id="L62">        this.address = address;</span>
+<span class="nc" id="L63">        this.category = category;</span>
+<span class="nc" id="L64">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L67">        return id;</span>
+    }
+
+    public String getTitle() {
+<span class="nc" id="L71">        return title;</span>
+    }
+
+    public void setTitle(String title) {
+<span class="nc" id="L75">        this.title = title;</span>
+<span class="nc" id="L76">    }</span>
+
+    public String getDescription() {
+<span class="nc" id="L79">        return description;</span>
+    }
+
+    public void setDescription(String description) {
+<span class="nc" id="L83">        this.description = description;</span>
+<span class="nc" id="L84">    }</span>
+
+    public LocalDateTime getStartDate() {
+<span class="nc" id="L87">        return startDate;</span>
+    }
+//fecha 1
+    public void setStartDate(LocalDateTime startDate) {
+<span class="nc" id="L91">        this.startDate = startDate;</span>
+<span class="nc" id="L92">    }</span>
+
+    public LocalDateTime getEndDate() {
+<span class="nc" id="L95">        return endDate;</span>
+    }
+//fecha2
+    public void setEndDate(LocalDateTime endDate) {
+<span class="nc" id="L99">        this.endDate = endDate;</span>
+<span class="nc" id="L100">    }</span>
+
+    public String getLocation() {
+<span class="nc" id="L103">        return location;</span>
+    }
+
+    public void setLocation(String location) {
+<span class="nc" id="L107">        this.location = location;</span>
+<span class="nc" id="L108">    }</span>
+
+    public String getAddress() {
+<span class="nc" id="L111">        return address;</span>
+    }
+
+    public void setAddress(String address) {
+<span class="nc" id="L115">        this.address = address;</span>
+<span class="nc" id="L116">    }</span>
+
+    public String getCategory() {
+<span class="nc" id="L119">        return category;</span>
+    }
+
+    public void setCategory(String category) {
+<span class="nc" id="L123">        this.category = category;</span>
+<span class="nc" id="L124">    }</span>
+
+    public boolean isFeatured() {
+<span class="nc" id="L127">        return featured;</span>
+    }
+
+    public void setFeatured(boolean featured) {
+<span class="nc" id="L131">        this.featured = featured;</span>
+<span class="nc" id="L132">    }</span>
+//// estacionamiento?
+    public boolean isParkingAvailable() {
+<span class="nc" id="L135">        return parkingAvailable;</span>
+    }
+/////////////////////////////
+    public void setParkingAvailable(boolean parkingAvailable) {
+<span class="nc" id="L139">        this.parkingAvailable = parkingAvailable;</span>
+<span class="nc" id="L140">    }</span>
+//////////////////////////
+    public boolean isPublicTransportAvailable() {
+<span class="nc" id="L143">        return publicTransportAvailable;</span>
+    }
+
+    public void setPublicTransportAvailable(boolean publicTransportAvailable) {
+<span class="nc" id="L147">        this.publicTransportAvailable = publicTransportAvailable;</span>
+<span class="nc" id="L148">    }</span>
+
+    public boolean isFoodServiceAvailable() {
+<span class="nc" id="L151">        return foodServiceAvailable;</span>
+    }
+
+    public void setFoodServiceAvailable(boolean foodServiceAvailable) {
+<span class="nc" id="L155">        this.foodServiceAvailable = foodServiceAvailable;</span>
+<span class="nc" id="L156">    }</span>
+
+    public boolean isAccommodationAvailable() {
+<span class="nc" id="L159">        return accommodationAvailable;</span>
+    }
+
+    public void setAccommodationAvailable(boolean accommodationAvailable) {
+<span class="nc" id="L163">        this.accommodationAvailable = accommodationAvailable;</span>
+<span class="nc" id="L164">    }</span>
+
+    public String getOrganizer() {
+<span class="nc" id="L167">        return organizer;</span>
+    }
+
+    public void setOrganizer(String organizer) {
+<span class="nc" id="L171">        this.organizer = organizer;</span>
+<span class="nc" id="L172">    }</span>
+
+    public String getMainSpeakers() {
+<span class="nc" id="L175">        return mainSpeakers;</span>
+    }
+
+    public void setMainSpeakers(String mainSpeakers) {
+<span class="nc" id="L179">        this.mainSpeakers = mainSpeakers;</span>
+<span class="nc" id="L180">    }</span>
+
+    public User getCreatedBy() {
+<span class="nc" id="L183">        return createdBy;</span>
+    }
+
+    public void setCreatedBy(User createdBy) {
+<span class="nc" id="L187">        this.createdBy = createdBy;</span>
+<span class="nc" id="L188">    }</span>
+
+    public Set&lt;Game&gt; getGames() {
+<span class="nc" id="L191">        return games;</span>
+    }
+
+    public void setGames(Set&lt;Game&gt; games) {
+<span class="nc" id="L195">        this.games = games;</span>
+<span class="nc" id="L196">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

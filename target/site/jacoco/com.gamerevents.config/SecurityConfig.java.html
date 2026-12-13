@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package com.gamerevents.config;
+
+import com.gamerevents.model.User;
+import com.gamerevents.repository.UserRepository;
+import com.gamerevents.security.JwtAuthenticationFilter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpMethod;
+
+@Configuration
+<span class="nc" id="L24">public class SecurityConfig {</span>
+
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                            JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
+<span class="nc" id="L29">        http</span>
+<span class="nc" id="L30">                .csrf(csrf -&gt; csrf.ignoringRequestMatchers(&quot;/api/**&quot;))</span>
+<span class="nc" id="L31">                .authorizeHttpRequests(authorize -&gt; authorize</span>
+<span class="nc" id="L32">                        .requestMatchers(&quot;/&quot;, &quot;/login&quot;, &quot;/register&quot;, &quot;/css/**&quot;, &quot;/robots.txt&quot;, &quot;/sitemap.xml&quot;,</span>
+<span class="nc" id="L33">                                &quot;/api/auth/**&quot;).permitAll()</span>
+<span class="nc" id="L34">                        .requestMatchers(HttpMethod.GET, &quot;/api/events/**&quot;).permitAll()</span>
+<span class="nc" id="L35">                        .anyRequest().authenticated()</span>
+                )
+<span class="nc" id="L37">                .formLogin(form -&gt; form</span>
+<span class="nc" id="L38">                        .loginPage(&quot;/login&quot;)</span>
+<span class="nc" id="L39">                        .defaultSuccessUrl(&quot;/&quot;, true)</span>
+<span class="nc" id="L40">                        .permitAll()</span>
+                )
+<span class="nc" id="L42">                .logout(logout -&gt; logout</span>
+<span class="nc" id="L43">                        .logoutSuccessUrl(&quot;/&quot;)</span>
+<span class="nc" id="L44">                        .permitAll()</span>
+                )
+<span class="nc" id="L46">                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))</span>
+<span class="nc" id="L47">                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)</span>
+<span class="nc" id="L48">                .headers(headers -&gt; headers</span>
+<span class="nc" id="L49">                        .contentSecurityPolicy(csp -&gt; csp.policyDirectives(</span>
+<span class="nc" id="L50">                                &quot;default-src 'self'; &quot;</span>
+                                        + &quot;script-src 'self'; &quot;
+                                        + &quot;style-src 'self'; &quot;
+                                        + &quot;img-src 'self' data:; &quot;
+                                        + &quot;font-src 'self'; &quot;
+                                        + &quot;object-src 'none'; &quot;
+                                        + &quot;base-uri 'self'; &quot;
+                                        + &quot;form-action 'self'; &quot;
+                                        + &quot;frame-ancestors 'none'&quot;
+<span class="nc" id="L59">                        ))</span>
+                );
+
+<span class="nc" id="L62">        return http.build();</span>
+    }
+
+        @Bean
+        AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+<span class="nc" id="L67">                return configuration.getAuthenticationManager();</span>
+        }
+
+    @Bean
+    UserDetailsService userDetailsService(UserRepository userRepository) {
+<span class="nc" id="L72">        return email -&gt; userRepository.findByEmail(email)</span>
+<span class="nc" id="L73">                .map(this::toUserDetails)</span>
+<span class="nc" id="L74">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;User not found&quot;));</span>
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+<span class="nc" id="L79">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    AuthenticationProvider authenticationProvider(UserDetailsService userDetailsService,
+                                                  PasswordEncoder passwordEncoder) {
+<span class="nc" id="L85">        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);</span>
+<span class="nc" id="L86">        provider.setPasswordEncoder(passwordEncoder);</span>
+<span class="nc" id="L87">        return provider;</span>
+    }
+
+    private UserDetails toUserDetails(User user) {
+<span class="nc" id="L91">        return org.springframework.security.core.userdetails.User</span>
+<span class="nc" id="L92">                .withUsername(user.getEmail())</span>
+<span class="nc" id="L93">                .password(user.getPassword())</span>
+<span class="nc" id="L94">                .roles(user.getRole())</span>
+<span class="nc" id="L95">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthApiController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.controller</a> &gt; <span class="el_source">AuthApiController.java</span></div><h1>AuthApiController.java</h1><pre class="source lang-java linenums">package com.gamerevents.controller;
+
+import com.gamerevents.dto.AuthRequest;
+import com.gamerevents.dto.AuthResponse;
+import com.gamerevents.dto.RegisterRequest;
+import com.gamerevents.model.Profile;
+import com.gamerevents.model.User;
+import com.gamerevents.repository.UserRepository;
+import com.gamerevents.security.JwtService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/auth&quot;)
+public class AuthApiController {
+
+    private final AuthenticationManager authenticationManager;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+<span class="nc" id="L31">    public AuthApiController(AuthenticationManager authenticationManager,</span>
+                             UserRepository userRepository,
+                             PasswordEncoder passwordEncoder,
+                             JwtService jwtService) {
+<span class="nc" id="L35">        this.authenticationManager = authenticationManager;</span>
+<span class="nc" id="L36">        this.userRepository = userRepository;</span>
+<span class="nc" id="L37">        this.passwordEncoder = passwordEncoder;</span>
+<span class="nc" id="L38">        this.jwtService = jwtService;</span>
+<span class="nc" id="L39">    }</span>
+
+    @PostMapping(&quot;/register&quot;)
+    public ResponseEntity&lt;Void&gt; register(@Valid @RequestBody RegisterRequest request) {
+<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (userRepository.existsByEmail(request.email())) {</span>
+<span class="nc" id="L44">            return ResponseEntity.status(HttpStatus.CONFLICT).build();</span>
+        }
+
+<span class="nc" id="L47">        User user = new User(request.name(), request.email(), passwordEncoder.encode(request.password()), &quot;USER&quot;);</span>
+<span class="nc" id="L48">        Profile profile = new Profile(user);</span>
+<span class="nc" id="L49">        profile.setUsername(request.name());</span>
+<span class="nc" id="L50">        profile.setNotificationsEnabled(true);</span>
+<span class="nc" id="L51">        user.setProfile(profile);</span>
+<span class="nc" id="L52">        userRepository.save(user);</span>
+<span class="nc" id="L53">        return ResponseEntity.status(HttpStatus.CREATED).build();</span>
+    }
+
+    @PostMapping(&quot;/login&quot;)
+    public AuthResponse login(@Valid @RequestBody AuthRequest request) {
+<span class="nc" id="L58">        Authentication authentication = authenticationManager.authenticate(</span>
+<span class="nc" id="L59">                new UsernamePasswordAuthenticationToken(request.email(), request.password()));</span>
+<span class="nc" id="L60">        return new AuthResponse(jwtService.generateToken(authentication), &quot;Bearer&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

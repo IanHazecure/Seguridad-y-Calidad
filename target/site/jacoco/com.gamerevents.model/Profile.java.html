@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Profile.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.model</a> &gt; <span class="el_source">Profile.java</span></div><h1>Profile.java</h1><pre class="source lang-java linenums">package com.gamerevents.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = &quot;profiles&quot;)
+public class Profile {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String username;
+    private String avatarUrl;
+    private String favoriteGames;
+    private boolean notificationsEnabled;
+
+    @OneToOne
+    @JoinColumn(name = &quot;user_id&quot;, nullable = false, unique = true)
+    private User user;
+
+<span class="nc" id="L28">    public Profile() {</span>
+<span class="nc" id="L29">    }</span>
+
+<span class="nc" id="L31">    public Profile(User user) {</span>
+<span class="nc" id="L32">        this.user = user;</span>
+<span class="nc" id="L33">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L36">        return id;</span>
+    }
+
+    public String getUsername() {
+<span class="nc" id="L40">        return username;</span>
+    }
+
+    public void setUsername(String username) {
+<span class="nc" id="L44">        this.username = username;</span>
+<span class="nc" id="L45">    }</span>
+
+    public String getAvatarUrl() {
+<span class="nc" id="L48">        return avatarUrl;</span>
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+<span class="nc" id="L52">        this.avatarUrl = avatarUrl;</span>
+<span class="nc" id="L53">    }</span>
+
+    public String getFavoriteGames() {
+<span class="nc" id="L56">        return favoriteGames;</span>
+    }
+
+    public void setFavoriteGames(String favoriteGames) {
+<span class="nc" id="L60">        this.favoriteGames = favoriteGames;</span>
+<span class="nc" id="L61">    }</span>
+
+    public boolean isNotificationsEnabled() {
+<span class="nc" id="L64">        return notificationsEnabled;</span>
+    }
+
+    public void setNotificationsEnabled(boolean notificationsEnabled) {
+<span class="nc" id="L68">        this.notificationsEnabled = notificationsEnabled;</span>
+<span class="nc" id="L69">    }</span>
+
+    public User getUser() {
+<span class="nc" id="L72">        return user;</span>
+    }
+
+    public void setUser(User user) {
+<span class="nc" id="L76">        this.user = user;</span>
+<span class="nc" id="L77">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

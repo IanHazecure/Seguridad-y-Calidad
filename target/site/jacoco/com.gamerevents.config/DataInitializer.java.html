@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataInitializer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.config</a> &gt; <span class="el_source">DataInitializer.java</span></div><h1>DataInitializer.java</h1><pre class="source lang-java linenums">package com.gamerevents.config;
+
+import com.gamerevents.model.Event;
+import com.gamerevents.model.Game;
+import com.gamerevents.model.Profile;
+import com.gamerevents.model.User;
+import com.gamerevents.repository.EventRepository;
+import com.gamerevents.repository.GameRepository;
+import com.gamerevents.repository.UserRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import java.time.LocalDateTime;
+
+@Configuration
+<span class="nc" id="L18">public class DataInitializer {</span>
+
+    @Bean
+    CommandLineRunner initializeData(UserRepository userRepository,
+                                     GameRepository gameRepository,
+                                     EventRepository eventRepository) {
+<span class="nc" id="L24">        return args -&gt; {</span>
+<span class="nc" id="L25">            BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();</span>
+
+<span class="nc" id="L27">            User firstUser = createUser(userRepository, passwordEncoder,</span>
+<span class="nc" id="L28">                    &quot;Chape&quot;, &quot;test1@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);</span>
+<span class="nc" id="L29">            User secondUser = createUser(userRepository, passwordEncoder,</span>
+<span class="nc" id="L30">                    &quot;fakeperson&quot;, &quot;test2@game.com&quot;, &quot;gamer123&quot;, &quot;USER&quot;);</span>
+<span class="nc" id="L31">            User thirdUser = createUser(userRepository, passwordEncoder,</span>
+<span class="nc" id="L32">                    &quot;fuckleffen&quot;, &quot;test3@game.com&quot;, &quot;gamer123&quot;, &quot;ADMIN&quot;);</span>
+
+<span class="nc" id="L34">            createProfile(userRepository, firstUser, &quot;Chape&quot;, &quot;Super Smash Bros. Melee&quot;, true);</span>
+<span class="nc" id="L35">            createProfile(userRepository, secondUser, &quot;fakeperson&quot;, &quot;Street Fighter 6&quot;, true);</span>
+<span class="nc" id="L36">            createProfile(userRepository, thirdUser, &quot;fuckleffen&quot;, &quot;Mario Kart 8 Deluxe&quot;, false);</span>
+
+<span class="nc" id="L38">            Game melee = gameRepository.findByName(&quot;Super Smash Bros. Melee&quot;)</span>
+<span class="nc" id="L39">                    .orElseGet(() -&gt; gameRepository.save(</span>
+<span class="nc" id="L40">                            new Game(&quot;Super Smash Bros. Melee&quot;, &quot;Nintendo GameCube&quot;)));</span>
+
+<span class="nc" id="L42">            Event event = eventRepository.findByTitleWithGames(&quot;Zenkoku Taikai 5: Ultimate Chapter&quot;)</span>
+<span class="nc" id="L43">                    .orElseGet(() -&gt; new Event(</span>
+<span class="nc" id="L44">                            &quot;Zenkoku Taikai 5: Ultimate Chapter&quot;,</span>
+<span class="nc" id="L45">                            &quot;Super Smash Bros. Melee tournament.&quot;,</span>
+<span class="nc" id="L46">                            LocalDateTime.of(2027, 1, 30, 9, 0),</span>
+<span class="nc" id="L47">                            LocalDateTime.of(2027, 1, 31, 18, 0),</span>
+<span class="nc" id="L48">                            &quot;Chile&quot;,</span>
+<span class="nc" id="L49">                            &quot;Av. Pedro de Valdivia 164, Providencia&quot;,</span>
+<span class="nc" id="L50">                            &quot;Tournament&quot;</span>
+<span class="nc" id="L51">                    ));</span>
+<span class="nc" id="L52">            event.setFeatured(true);</span>
+<span class="nc" id="L53">            event.setParkingAvailable(true);</span>
+<span class="nc" id="L54">            event.setPublicTransportAvailable(true);</span>
+<span class="nc" id="L55">            event.setFoodServiceAvailable(true);</span>
+<span class="nc" id="L56">            event.setAccommodationAvailable(true);</span>
+<span class="nc" id="L57">            event.setOrganizer(&quot;Zenkoku Taikai Team&quot;);</span>
+<span class="nc" id="L58">            event.setMainSpeakers(&quot;Top Super Smash Bros. Melee players and community commentators&quot;);</span>
+<span class="nc" id="L59">            event.setCreatedBy(thirdUser);</span>
+<span class="nc" id="L60">            event.getGames().add(melee);</span>
+<span class="nc" id="L61">            eventRepository.save(event);</span>
+<span class="nc" id="L62">        };</span>
+    }
+
+    private User createUser(UserRepository userRepository,
+                            BCryptPasswordEncoder passwordEncoder,
+                            String name,
+                            String email,
+                            String password,
+                            String role) {
+<span class="nc" id="L71">        return userRepository.findByEmail(email).orElseGet(() -&gt; userRepository.save(</span>
+<span class="nc" id="L72">                new User(name, email, passwordEncoder.encode(password), role)));</span>
+    }
+
+    private void createProfile(UserRepository userRepository,
+                               User user,
+                               String username,
+                               String favoriteGames,
+                               boolean notificationsEnabled) {
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        if (user.getProfile() == null) {</span>
+<span class="nc" id="L81">            Profile profile = new Profile(user);</span>
+<span class="nc" id="L82">            profile.setUsername(username);</span>
+<span class="nc" id="L83">            profile.setFavoriteGames(favoriteGames);</span>
+<span class="nc" id="L84">            profile.setNotificationsEnabled(notificationsEnabled);</span>
+<span class="nc" id="L85">            user.setProfile(profile);</span>
+<span class="nc" id="L86">            userRepository.save(user);</span>
+        }
+<span class="nc" id="L88">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

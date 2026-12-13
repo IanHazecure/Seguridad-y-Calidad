@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gamer-events</a> &gt; <a href="index.source.html" class="el_package">com.gamerevents.controller</a> &gt; <span class="el_source">EventController.java</span></div><h1>EventController.java</h1><pre class="source lang-java linenums">package com.gamerevents.controller;
+
+import com.gamerevents.model.Event;
+import com.gamerevents.model.Game;
+import com.gamerevents.model.User;
+import com.gamerevents.repository.EventRepository;
+import com.gamerevents.repository.GameRepository;
+import com.gamerevents.repository.UserRepository;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Controller
+public class EventController {
+
+    private final EventRepository eventRepository;
+    private final GameRepository gameRepository;
+    private final UserRepository userRepository;
+
+<span class="nc" id="L30">    public EventController(EventRepository eventRepository,</span>
+                           GameRepository gameRepository,
+                           UserRepository userRepository) {
+<span class="nc" id="L33">        this.eventRepository = eventRepository;</span>
+<span class="nc" id="L34">        this.gameRepository = gameRepository;</span>
+<span class="nc" id="L35">        this.userRepository = userRepository;</span>
+<span class="nc" id="L36">    }</span>
+
+    @GetMapping(&quot;/events&quot;)
+    public String events(@RequestParam(required = false) String category,
+                         @RequestParam(required = false) String location,
+                         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+                         Model model) {
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        LocalDateTime startDate = from == null ? null : from.atStartOfDay();</span>
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        LocalDateTime endDate = to == null ? null : to.plusDays(1).atStartOfDay().minusNanos(1);</span>
+
+<span class="nc" id="L47">        model.addAttribute(&quot;events&quot;, eventRepository.search(category, location, startDate, endDate));</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        model.addAttribute(&quot;category&quot;, category == null ? &quot;&quot; : category);</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        model.addAttribute(&quot;location&quot;, location == null ? &quot;&quot; : location);</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        model.addAttribute(&quot;from&quot;, from == null ? &quot;&quot; : from);</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        model.addAttribute(&quot;to&quot;, to == null ? &quot;&quot; : to);</span>
+<span class="nc" id="L52">        return &quot;events&quot;;</span>
+    }
+
+    @GetMapping(&quot;/events/create&quot;)
+    public String createEvent(Model model) {
+<span class="nc" id="L57">        model.addAttribute(&quot;event&quot;, new Event());</span>
+<span class="nc" id="L58">        model.addAttribute(&quot;formTitle&quot;, &quot;Create event&quot;);</span>
+<span class="nc" id="L59">        model.addAttribute(&quot;formAction&quot;, &quot;/events/create&quot;);</span>
+<span class="nc" id="L60">        return &quot;event-form&quot;;</span>
+    }
+
+    @PostMapping(&quot;/events/create&quot;)
+    public String createEvent(@AuthenticationPrincipal UserDetails userDetails,
+                              @RequestParam String title,
+                              @RequestParam String description,
+                              @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+                              @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+                              @RequestParam String location,
+                              @RequestParam String address,
+                              @RequestParam String category,
+                              @RequestParam String gameName,
+                              @RequestParam String platform,
+                              @RequestParam String organizer,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean featured,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean parkingAvailable,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean publicTransportAvailable,
+                              RedirectAttributes redirectAttributes) {
+<span class="nc bnc" id="L79" title="All 2 branches missed.">        if (!endDate.isAfter(startDate)) {</span>
+<span class="nc" id="L80">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;End date must be after start date.&quot;);</span>
+<span class="nc" id="L81">            return &quot;redirect:/events/create&quot;;</span>
+        }
+
+<span class="nc" id="L84">        User user = findUser(userDetails);</span>
+<span class="nc" id="L85">        Event event = buildEvent(title, description, startDate, endDate, location, address, category,</span>
+<span class="nc" id="L86">                gameName, platform, organizer, featured, parkingAvailable, publicTransportAvailable, user);</span>
+<span class="nc" id="L87">        eventRepository.save(event);</span>
+<span class="nc" id="L88">        return &quot;redirect:/events/&quot; + event.getId();</span>
+    }
+
+    @GetMapping(&quot;/events/{id}/edit&quot;)
+    public String editEvent(@PathVariable Long id,
+                            @AuthenticationPrincipal UserDetails userDetails,
+                            Model model,
+                            RedirectAttributes redirectAttributes) {
+<span class="nc" id="L96">        return eventRepository.findById(id)</span>
+<span class="nc" id="L97">                .map(event -&gt; {</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                    if (!canManage(event, userDetails)) {</span>
+<span class="nc" id="L99">                        redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;You cannot edit this event.&quot;);</span>
+<span class="nc" id="L100">                        return &quot;redirect:/events&quot;;</span>
+                    }
+<span class="nc" id="L102">                    model.addAttribute(&quot;event&quot;, event);</span>
+<span class="nc" id="L103">                    model.addAttribute(&quot;formTitle&quot;, &quot;Edit event&quot;);</span>
+<span class="nc" id="L104">                    model.addAttribute(&quot;formAction&quot;, &quot;/events/&quot; + id + &quot;/edit&quot;);</span>
+<span class="nc" id="L105">                    return &quot;event-form&quot;;</span>
+                })
+<span class="nc" id="L107">                .orElseGet(() -&gt; &quot;redirect:/events&quot;);</span>
+    }
+
+    @PostMapping(&quot;/events/{id}/edit&quot;)
+    public String updateEvent(@PathVariable Long id,
+                              @AuthenticationPrincipal UserDetails userDetails,
+                              @RequestParam String title,
+                              @RequestParam String description,
+                              @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+                              @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+                              @RequestParam String location,
+                              @RequestParam String address,
+                              @RequestParam String category,
+                              @RequestParam String gameName,
+                              @RequestParam String platform,
+                              @RequestParam String organizer,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean featured,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean parkingAvailable,
+                              @RequestParam(defaultValue = &quot;false&quot;) boolean publicTransportAvailable,
+                              RedirectAttributes redirectAttributes) {
+<span class="nc" id="L127">        Event event = eventRepository.findById(id).orElse(null);</span>
+<span class="nc bnc" id="L128" title="All 4 branches missed.">        if (event == null || !canManage(event, userDetails)) {</span>
+<span class="nc" id="L129">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;You cannot edit this event.&quot;);</span>
+<span class="nc" id="L130">            return &quot;redirect:/events&quot;;</span>
+        }
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (!endDate.isAfter(startDate)) {</span>
+<span class="nc" id="L133">            redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;End date must be after start date.&quot;);</span>
+<span class="nc" id="L134">            return &quot;redirect:/events/&quot; + id + &quot;/edit&quot;;</span>
+        }
+
+<span class="nc" id="L137">        Game game = findOrCreateGame(gameName, platform);</span>
+<span class="nc" id="L138">        event.setTitle(title);</span>
+<span class="nc" id="L139">        event.setDescription(description);</span>
+<span class="nc" id="L140">        event.setStartDate(startDate);</span>
+<span class="nc" id="L141">        event.setEndDate(endDate);</span>
+<span class="nc" id="L142">        event.setLocation(location);</span>
+<span class="nc" id="L143">        event.setAddress(address);</span>
+<span class="nc" id="L144">        event.setCategory(category);</span>
+<span class="nc" id="L145">        event.setOrganizer(organizer);</span>
+<span class="nc" id="L146">        event.setFeatured(featured);</span>
+<span class="nc" id="L147">        event.setParkingAvailable(parkingAvailable);</span>
+<span class="nc" id="L148">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
+<span class="nc" id="L149">        event.getGames().clear();</span>
+<span class="nc" id="L150">        event.getGames().add(game);</span>
+<span class="nc" id="L151">        eventRepository.save(event);</span>
+<span class="nc" id="L152">        return &quot;redirect:/events/&quot; + id;</span>
+    }
+
+    @GetMapping(&quot;/events/{id}&quot;)
+    public String eventDetails(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
+<span class="nc" id="L157">        return eventRepository.findDetailedById(id)</span>
+<span class="nc" id="L158">                .map(event -&gt; {</span>
+<span class="nc" id="L159">                    model.addAttribute(&quot;event&quot;, event);</span>
+<span class="nc" id="L160">                    return &quot;event-details&quot;;</span>
+                })
+<span class="nc" id="L162">                .orElseGet(() -&gt; {</span>
+<span class="nc" id="L163">                    redirectAttributes.addFlashAttribute(&quot;error&quot;, &quot;Event not found.&quot;);</span>
+<span class="nc" id="L164">                    return &quot;redirect:/events&quot;;</span>
+                });
+    }
+
+    private Event buildEvent(String title,
+                             String description,
+                             LocalDateTime startDate,
+                             LocalDateTime endDate,
+                             String location,
+                             String address,
+                             String category,
+                             String gameName,
+                             String platform,
+                             String organizer,
+                             boolean featured,
+                             boolean parkingAvailable,
+                             boolean publicTransportAvailable,
+                             User user) {
+<span class="nc" id="L182">        Event event = new Event(title, description, startDate, endDate, location, address, category);</span>
+<span class="nc" id="L183">        event.setOrganizer(organizer);</span>
+<span class="nc" id="L184">        event.setFeatured(featured);</span>
+<span class="nc" id="L185">        event.setParkingAvailable(parkingAvailable);</span>
+<span class="nc" id="L186">        event.setPublicTransportAvailable(publicTransportAvailable);</span>
+<span class="nc" id="L187">        event.setCreatedBy(user);</span>
+<span class="nc" id="L188">        event.getGames().add(findOrCreateGame(gameName, platform));</span>
+<span class="nc" id="L189">        return event;</span>
+    }
+
+    private Game findOrCreateGame(String name, String platform) {
+<span class="nc" id="L193">        return gameRepository.findByName(name)</span>
+<span class="nc" id="L194">                .orElseGet(() -&gt; gameRepository.save(new Game(name, platform)));</span>
+    }
+
+    private User findUser(UserDetails userDetails) {
+<span class="nc" id="L198">        return userRepository.findByEmail(userDetails.getUsername())</span>
+<span class="nc" id="L199">                .orElseThrow(() -&gt; new IllegalStateException(&quot;Authenticated user was not found&quot;));</span>
+    }
+
+    private boolean canManage(Event event, UserDetails userDetails) {
+<span class="nc" id="L203">        boolean administrator = userDetails.getAuthorities().stream()</span>
+<span class="nc" id="L204">                .anyMatch(authority -&gt; authority.getAuthority().equals(&quot;ROLE_ADMIN&quot;));</span>
+<span class="nc bnc" id="L205" title="All 4 branches missed.">        return administrator || (event.getCreatedBy() != null</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">                &amp;&amp; event.getCreatedBy().getEmail().equals(userDetails.getUsername()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
